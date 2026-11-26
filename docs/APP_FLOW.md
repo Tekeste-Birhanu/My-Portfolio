@@ -1,0 +1,34 @@
+# Application flows
+
+## Routes
+
+| Route | Purpose | Access |
+| --- | --- | --- |
+| `/` | Home, profile, projects, and contact sections | Public |
+| `/projects/:slug` | Project details and media | Public |
+| `/admin` | Administrator sign-in | Public entry; auth required for dashboard |
+| `/admin/projects` | Project list and ordering | Designated admin |
+| `/admin/projects/new`, `/admin/projects/:projectId` | Create or edit a project | Designated admin |
+| `/admin/profile` | Edit profile, experience, skills, and photo | Designated admin |
+| `/admin/contact` | Edit contact methods and manage messages | Designated admin |
+| `/admin/contact/:messageId` | Read a visitor message | Designated admin |
+| `/admin/reset-password` | Recover or update password | Auth flow |
+
+`/projects`, `/about`, and `/contact` redirect to their home page sections. Old `/admin/mailbox` paths redirect to Contact.
+
+## Visitor journeys
+
+1. Visitors browse the home page and jump to About, Projects, or Contact.
+2. Selecting a project opens its detail page. Visitors can browse its media and follow repository or demo links when present.
+3. Visitors choose a contact method or submit their email and message. Invalid or failed submissions show an error; successful submissions are stored and acknowledged.
+
+## Administrator journeys
+
+1. The administrator signs in with password or Google. The app verifies the account and designated-admin status before showing protected routes. Recovery and email verification flows return to the admin area.
+2. The administrator creates and edits projects, profile entries, skills, categories, contact methods, and profile media. Saved changes update Supabase and refresh relevant data.
+3. The administrator reads visitor messages, marks them read, or removes them. Destructive actions use an in-app confirmation dialog.
+4. Signing out clears the local admin session and cached admin data. Inactivity also ends the session.
+
+## Shared states
+
+Data-backed pages show loading skeletons, empty states, and retryable errors. Success and failure feedback uses in-app toasts. Protected routes wait for auth verification and send signed-out users to sign-in.

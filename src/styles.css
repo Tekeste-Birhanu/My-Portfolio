@@ -1,0 +1,142 @@
+/* Keep the existing browser base styles; Tailwind preflight would reset headings, lists and controls. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-bg: #11151b;
+  --color-surface: #1a2028;
+  --color-surface-subtle: #222a34;
+  --color-text: #e8edf3;
+  --color-muted: #abb5c2;
+  --color-border: #35404c;
+  --color-control-border: #768393;
+  --color-accent: #4caa88;
+  --color-accent-hover: #6bb99c;
+  --color-on-accent: #06251b;
+  --color-error: #ff7777;
+  --color-success: #59d98e;
+  --color-shadow: rgb(0 0 0 / 48%);
+  --nav-height: 4.25rem;
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  --radius-standard: 4px;
+  --radius-menu: 8px;
+  --radius-panel: 12px;
+  --animate-skeleton-shimmer: skeleton-shimmer 1.5s ease-in-out infinite;
+  --animate-hero-scroll-bounce: hero-scroll-bounce 1.8s ease-in-out infinite;
+  --animate-home-hero-intro: home-hero-intro 600ms ease-out both;
+
+  @keyframes skeleton-shimmer {
+    to {
+      background-position-x: -220%;
+    }
+  }
+  @keyframes hero-scroll-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(0.3rem);
+    }
+  }
+  @keyframes home-hero-intro {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes brand-dot-blink {
+    0%,
+    72%,
+    100% {
+      opacity: 1;
+    }
+    82%,
+    90% {
+      opacity: 0.08;
+    }
+  }
+}
+
+@layer base {
+  /* Public-only foundations: utilities set widths, but without preflight
+     browsers otherwise leave border-style as none. Keep admin unchanged. */
+  .public-portfolio,
+  .public-portfolio *,
+  .public-portfolio *::before,
+  .public-portfolio *::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+  }
+
+  .public-portfolio {
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  .public-portfolio button,
+  .public-portfolio input,
+  .public-portfolio textarea {
+    font: inherit;
+  }
+
+  /* The admin uses the same utility-only border contract as the public UI. */
+  .admin-workspace,
+  .admin-workspace *,
+  .admin-workspace *::before,
+  .admin-workspace *::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+  }
+
+  .admin-workspace {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-workspace input,
+  .admin-workspace textarea {
+    font: inherit;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  button,
+  label,
+  time {
+    font-family: var(--font-mono);
+  }
+}
