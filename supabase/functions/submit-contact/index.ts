@@ -1,3 +1,5 @@
+import { withSupabase } from 'npm:@supabase/server@1';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { readBoundedJson, validateContactInput } from './validation.ts';
 
 const corsHeaders = {
@@ -13,51 +15,51 @@ function jsonResponse(body: Record<string, unknown>, status = 200) {
   });
 }
 
+function isValidEmail(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value);
+}
+
+function getSafeDatabaseErrorKind(message: unknown) {
+  if (typeof message !== 'string') return 'unknown';
+  const normalized = message.toLowerCase();
+  if (normalized.includes('permission denied for schema')) return 'schema_permission_denied';
+  if (normalized.includes('permission denied for table')) return 'table_permission_denied';
+  if (normalized.includes('permission denied for function')) return 'function_permission_denied';
+  if (normalized.includes('row-level security')) return 'rls_policy_rejected';
+  if (normalized.includes('permission denied')) return 'permission_denied';
+  return 'other_or_unknown';
+}
+
 async function updateNotificationStatus(
-  supabaseUrl: string,
-  serviceKey: string,
+  supabase: SupabaseClient,
   messageId: string,
   status: 'sent' | 'failed',
 ) {
-  const response = await fetch(`${supabaseUrl}/rest/v1/visitor_messages?id=eq.${encodeURIComponent(messageId)}`, {
-    method: 'PATCH',
-    headers: {
-      apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify({
+  const { error } = await supabase.from('visitor_messages').update({
       notification_status: status,
       notification_attempted_at: new Date().toISOString(),
-    }),
-  });
-  if (!response.ok) throw new Error(`Notification status update failed (${response.status}).`);
+    }).eq('id', messageId);
+  if (error) throw new Error(`Notification status update failed (${error.code ?? 'unknown'}).`);
 }
 
 async function sendNotification(
-  supabaseUrl: string,
-  serviceKey: string,
+  supabase: SupabaseClient,
   brevoApiKey: string,
   senderEmail: string,
   senderName: string,
   visitorEmail: string,
   messageBody: string,
 ) {
-  const recipientResponse = await fetch(
-    `${supabaseUrl}/rest/v1/contact_methods?method_type=eq.email&select=value&limit=1`,
-    {
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-      },
-    },
-  );
-  if (!recipientResponse.ok) throw new Error(`Contact email lookup failed (${recipientResponse.status}).`);
+  const { data: recipient, error: recipientError } = await supabase
+    .from('contact_methods')
+    .select('value')
+    .eq('method_type', 'email')
+    .limit(1)
+    .maybeSingle();
+  if (recipientError) throw new Error(`Contact email lookup failed (${recipientError.code ?? 'unknown'}).`);
 
-  const recipients = await recipientResponse.json();
-  const recipientEmail = Array.isArray(recipients) && typeof recipients[0]?.value === 'string'
-    ? recipients[0].value.trim()
+  const recipientEmail = typeof recipient?.value === 'string'
+    ? recipient.value.trim()
     : '';
   if (!recipientEmail || !isValidEmail(recipientEmail)) throw new Error('The public contact email is not configured.');
 
@@ -79,7 +81,7 @@ async function sendNotification(
   if (!brevoResponse.ok) throw new Error(`Brevo notification failed (${brevoResponse.status}).`);
 }
 
-Deno.serve(async (request) => {
+Deno.serve(withSupabase({ auth: 'none', cors: { headers: corsHeaders } }, async (request, { supabaseAdmin }) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (request.method !== 'POST') return jsonResponse({ error: 'Use POST to submit a message.' }, 405);
 
@@ -96,34 +98,26 @@ Deno.serve(async (request) => {
   }
   const { visitorEmail, messageBody } = validated.value;
 
-  const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   const brevoApiKey = Deno.env.get('BREVO_API_KEY');
   const senderEmail = Deno.env.get('BREVO_SENDER_EMAIL');
   const senderName = Deno.env.get('BREVO_SENDER_NAME') || 'Developer Portfolio';
-  if (!supabaseUrl || !serviceKey) {
-    console.error('Contact database configuration is incomplete.');
-    return jsonResponse({ error: 'The contact service is temporarily unavailable.' }, 500);
-  }
-
   let savedMessage: { id?: string } | null = null;
   try {
-    const saveResponse = await fetch(`${supabaseUrl}/rest/v1/visitor_messages?select=id`, {
-      method: 'POST',
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        'Content-Type': 'application/json',
-        Prefer: 'return=representation',
-      },
-      body: JSON.stringify({ visitor_email: visitorEmail, message_body: messageBody }),
-    });
-    if (!saveResponse.ok) {
-      console.error(`Contact message save failed (${saveResponse.status}).`);
+    const { data, error } = await supabaseAdmin
+      .from('visitor_messages')
+      .insert({ visitor_email: visitorEmail, message_body: messageBody })
+      .select('id')
+      .single();
+    if (error) {
+      const databaseCode = typeof error.code === 'string' && /^[A-Z0-9]+$/u.test(error.code)
+        ? error.code
+        : 'unknown';
+      console.error(
+        `Contact message save failed (db_code=${databaseCode}; db_error=${getSafeDatabaseErrorKind(error.message)}).`,
+      );
       return jsonResponse({ error: 'Your message could not be saved. Please try again.' }, 500);
     }
-    const rows = await saveResponse.json();
-    savedMessage = Array.isArray(rows) ? rows[0] : null;
+    savedMessage = data;
   } catch (error) {
     console.error(`Contact message save request failed (${error instanceof Error ? error.name : 'unknown error'}).`);
     return jsonResponse({ error: 'Your message could not be saved. Please try again.' }, 500);
@@ -139,17 +133,17 @@ Deno.serve(async (request) => {
     if (!brevoApiKey || !senderEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(senderEmail)) {
       throw new Error('Brevo notification configuration is incomplete.');
     }
-    await sendNotification(supabaseUrl, serviceKey, brevoApiKey, senderEmail, senderName, visitorEmail, messageBody);
+    await sendNotification(supabaseAdmin, brevoApiKey, senderEmail, senderName, visitorEmail, messageBody);
   } catch (error) {
     notificationStatus = 'failed';
     console.error(`Contact notification failed (${error instanceof Error ? error.message : 'unknown error'}).`);
   }
 
   try {
-    await updateNotificationStatus(supabaseUrl, serviceKey, savedMessage.id, notificationStatus);
+    await updateNotificationStatus(supabaseAdmin, savedMessage.id, notificationStatus);
   } catch (error) {
     console.error(`Contact notification status could not be recorded (${error instanceof Error ? error.message : 'unknown error'}).`);
   }
 
   return jsonResponse({ success: true });
-});
+}));
