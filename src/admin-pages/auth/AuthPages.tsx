@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { useAdminAuth } from './auth-context.tsx';
-import { useToast } from '../toast.tsx';
+import { useAdminAuth } from './AuthContext.tsx';
+import { useToast } from '../../shared/components/Toast.tsx';
 
 function AdminAuthLayout({ title, children }: { title: string; children: ReactNode }) {
   return <section className="mx-auto w-[min(100%,30rem)] py-[clamp(3rem,10vh,6rem)]" aria-labelledby="admin-auth-title">

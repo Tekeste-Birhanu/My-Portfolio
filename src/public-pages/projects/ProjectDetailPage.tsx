@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
-import { getPublicProjectBySlug } from "./lib/public-content.ts";
-import type { PublicProjectDetail } from "./types/content.ts";
+import { getPublicProjectBySlug } from "../../lib/public-content.ts";
+import type { PublicProjectDetail } from "../../types/content.ts";
 import {
   BackToProjectsLink,
   LoadingPage,
   NotFoundPage,
   PageLayout,
   ServiceUnavailablePage,
-} from "./public-page-states.tsx";
+} from "../../shared/components/PublicPageStates.tsx";
 export default function ProjectDetailPage() {
   const { slug = "" } = useParams();
   const [project, setProject] = useState<PublicProjectDetail | null>(null);
@@ -58,7 +58,7 @@ export default function ProjectDetailPage() {
             <div className="flex w-full flex-wrap items-center gap-3 min-[640px]:w-auto">
               {project.liveDemoUrl && (
                 <a
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-accent px-4 py-[0.55rem] font-mono no-underline bg-accent text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm no-underline bg-accent text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:min-h-[44px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
                   href={project.liveDemoUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -81,7 +81,7 @@ export default function ProjectDetailPage() {
               )}
               {project.repositoryUrl && (
                 <a
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-accent px-4 py-[0.55rem] font-mono text-accent no-underline bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm text-accent no-underline bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:min-h-[44px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
                   href={project.repositoryUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -274,7 +274,7 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
           {images.length > 1 && (
             <>
               <button
-                className="absolute left-3 top-1/2 z-[1] grid size-11 -translate-y-1/2 place-items-center rounded-[4px] border border-accent bg-bg/80 font-mono text-accent backdrop-blur-sm hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[639px]:left-2"
+                className="absolute left-3 top-1/2 z-[1] grid size-11 -translate-y-1/2 place-items-center rounded-[4px] border border-border bg-bg/80 font-mono text-muted backdrop-blur-sm hover:border-control-border hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[639px]:left-2"
                 type="button"
                 onClick={() => goTo(selected - 1)}
                 aria-label="Previous image"
@@ -293,7 +293,7 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
                 </svg>
               </button>
               <button
-                className="absolute right-3 top-1/2 z-[1] grid size-11 -translate-y-1/2 place-items-center rounded-[4px] border border-accent bg-bg/80 font-mono text-accent backdrop-blur-sm hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[639px]:right-2"
+                className="absolute right-3 top-1/2 z-[1] grid size-11 -translate-y-1/2 place-items-center rounded-[4px] border border-border bg-bg/80 font-mono text-muted backdrop-blur-sm hover:border-control-border hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[639px]:right-2"
                 type="button"
                 onClick={() => goTo(selected + 1)}
                 aria-label="Next image"
@@ -316,13 +316,13 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
         </div>
         {images.length > 1 && (
           <div
-            className="col-start-2 row-start-2 flex flex-wrap items-center justify-center gap-2"
+            className="col-start-2 row-start-2 flex flex-wrap items-center justify-center gap-0 min-[640px]:gap-2"
             role="group"
             aria-label="Choose project image"
           >
             {images.map((image, index) => (
               <button
-                className={`grid size-11 place-items-center rounded-full border-0 bg-transparent p-0 after:size-2.5 after:rounded-full after:border after:border-accent after:content-[''] ${index === selected ? "after:bg-accent" : "after:bg-transparent"} focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]`}
+                className={`grid h-11 w-9 place-items-center rounded-full border-0 bg-transparent p-0 after:size-2.5 after:rounded-full after:border after:border-accent after:content-[''] ${index === selected ? "after:bg-accent" : "after:bg-transparent"} focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:size-11`}
                 type="button"
                 key={image.id}
                 onClick={() => goTo(index)}
@@ -333,13 +333,6 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
           </div>
         )}
       </div>
-      <p
-        className="mt-2 mb-0 text-center font-mono text-sm text-muted"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        Image {selected + 1} of {images.length}
-      </p>
       <dialog
         className="fixed inset-0 h-[100dvh] max-h-[100dvh] w-[min(100vw,72rem)] max-w-[100vw] border-0 bg-[#141414] p-4 text-white open:grid open:grid-rows-[auto_minmax(0,1fr)] open:items-center max-[639px]:p-3 backdrop:bg-[rgb(0_0_0_/_88%)]"
         ref={dialogRef}

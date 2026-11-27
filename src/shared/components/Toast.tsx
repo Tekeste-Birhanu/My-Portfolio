@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import type { FocusEvent, PointerEvent, ReactNode } from "react";
-import { AdminIcon } from "./admin/admin-icon.tsx";
+import { AdminIcon } from "./Icon.tsx";
 
 type ToastKind = "success" | "error";
 type ToastItem = { id: number; kind: ToastKind; message: string };

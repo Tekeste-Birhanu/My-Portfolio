@@ -1,20 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { MessageListPanel } from "./MessageListPanel.tsx";
 import {
   deleteVisitorMessage,
   getContactAdminData,
   getVisitorMessage,
   saveContactMethods,
   validateContactMethods,
-} from "../lib/contact-admin.ts";
-import type { ContactMethod, VisitorMessage } from "../lib/contact-admin.ts";
-import { CONTACT_METHOD_ICONS } from "../lib/contact-methods.ts";
-import { ContactMethodIcon } from "../contact-method-icon.tsx";
-import { AdminContactSkeleton, AdminMessageSkeleton } from "../skeletons.tsx";
-import { useConfirm, useToast } from "../toast.tsx";
-import { AdminIcon } from "./admin-icon.tsx";
+} from "../../lib/contact-admin.ts";
+import type { ContactMethod, VisitorMessage } from "../../lib/contact-admin.ts";
+import { CONTACT_METHOD_ICONS } from "../../lib/contact-methods.ts";
+import { ContactMethodIcon } from "../../shared/components/ContactMethodIcon.tsx";
+import { AdminContactSkeleton } from "../../shared/components/Skeletons.tsx";
+import { useConfirm, useToast } from "../../shared/components/Toast.tsx";
+import { AdminIcon } from "../../shared/components/Icon.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { adminQueryKeys } from "./query-client.ts";
+import { adminQueryKeys } from "../shared/query-client.ts";
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
   dateStyle: "medium",
@@ -26,14 +27,6 @@ function formatDate(value: string) {
   return Number.isNaN(date.getTime())
     ? "Unknown date"
     : dateFormatter.format(date);
-}
-
-function notificationLabel(status: string) {
-  return status === "sent"
-    ? "Notification sent"
-    : status === "failed"
-      ? "Notification failed"
-      : "Notification pending";
 }
 
 export function AdminContactPage() {
@@ -319,69 +312,7 @@ export function AdminContactPage() {
               Contact Methods
             </button>
           </div>
-          <div
-            className=""
-            id="contact-panel-messages"
-            role="tabpanel"
-            aria-labelledby="contact-tab-messages"
-            tabIndex={0}
-            hidden={activeContactTab !== "messages"}
-          >
-            <section aria-labelledby="contact-messages-title">
-              <h2
-                className="font-mono font-medium leading-[1.25] text-text mt-0 mb-4 text-xl"
-                id="contact-messages-title"
-              >
-                Messages
-              </h2>
-              {messages.length === 0 ? (
-                <p className="mt-8 border-t border-border py-4 text-muted mb-4">
-                  No messages.
-                </p>
-              ) : (
-                <ul className="grid gap-3 m-0 p-0 list-none">
-                  {messages.map((message) => (
-                    <li
-                      className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-[0.65rem] min-w-0 p-[0.85rem] border border-border rounded-[4px] bg-bg${message.is_read ? "" : " border-l-[3px] border-l-accent"}`}
-                      key={message.id}
-                    >
-                      <Link
-                        className="grid gap-[0.3rem] min-w-0 text-text no-underline underline-offset-[0.2em] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-                        to={`/admin/contact/${message.id}`}
-                      >
-                        <span className="flex items-center justify-between gap-3 [&_strong]:[overflow-wrap:anywhere] [&_time]:[overflow-wrap:anywhere] max-[640px]:items-start max-[640px]:flex-col max-[640px]:gap-[0.1rem]">
-                          <strong>{message.visitor_email}</strong>
-                          <time dateTime={message.created_at}>
-                            {formatDate(message.created_at)}
-                          </time>
-                        </span>
-                        <span className="line-clamp-2 overflow-hidden text-muted [overflow-wrap:anywhere]">
-                          {message.message_body}
-                        </span>
-                        <span
-                          className={`text-muted text-[0.85rem]${message.notification_status === "failed" ? " text-error" : ""}`}
-                        >
-                          {notificationLabel(message.notification_status)}
-                        </span>
-                      </Link>
-                      <div className="flex flex-wrap items-center justify-end gap-[0.6rem]">
-                        <button
-                          className="inline-flex min-h-10 items-center justify-center rounded-[4px] border border-[color-mix(in_srgb,var(--color-error)_40%,var(--color-border))] bg-transparent px-3 font-mono text-sm text-muted hover:border-error hover:text-error hover:bg-[color-mix(in_srgb,var(--color-error)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] disabled:cursor-not-allowed"
-                          type="button"
-                          aria-label={`Delete message from ${message.visitor_email}`}
-                          title="Delete message"
-                          disabled={busyMessageId === message.id}
-                          onClick={() => void handleDelete(message)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          </div>
+          <MessageListPanel messages={messages} active={activeContactTab === "messages"} busyMessageId={busyMessageId} onDelete={handleDelete} />
           <div
             className=""
             id="contact-panel-methods"
@@ -619,124 +550,6 @@ export function AdminContactPage() {
             </section>
           </div>
         </div>
-      )}
-    </>
-  );
-}
-
-export function AdminMessageDetailPage() {
-  const toast = useToast();
-  const confirm = useConfirm();
-  const queryClient = useQueryClient();
-  const { messageId } = useParams();
-  const navigate = useNavigate();
-  const messageQuery = useQuery({
-    queryKey: adminQueryKeys.message(messageId),
-    enabled: Boolean(messageId),
-    queryFn: () =>
-      messageId ? getVisitorMessage(messageId) : Promise.resolve(null),
-  });
-  const message = messageQuery.data ?? null;
-  const loading = messageQuery.isPending;
-  const missing = messageQuery.isSuccess && !message;
-  const error =
-    messageQuery.error instanceof Error ? messageQuery.error.message : "";
-  const [busy, setBusy] = useState(false);
-
-  const handleDelete = async () => {
-    if (
-      !message ||
-      !(await confirm(
-        `Permanently delete the message from ${message.visitor_email}? This cannot be undone.`,
-        "Delete message",
-      ))
-    )
-      return;
-    setBusy(true);
-    try {
-      await deleteVisitorMessage(message.id);
-      await queryClient.invalidateQueries({ queryKey: adminQueryKeys.contact });
-      await queryClient.removeQueries({
-        queryKey: adminQueryKeys.message(messageId),
-      });
-      navigate("/admin/contact", { replace: true });
-    } catch (deleteError) {
-      toast(
-        "error",
-        deleteError instanceof Error
-          ? deleteError.message
-          : "The message could not be deleted.",
-      );
-      setBusy(false);
-    }
-  };
-
-  return (
-    <>
-      <Link
-        className="admin-editor-back text-accent underline-offset-[0.2em] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-        to="/admin/contact"
-      >
-        ← Contact
-      </Link>
-      {error && (
-        <p className="text-error mt-0 mb-4" role="alert">
-          {error}
-        </p>
-      )}
-      {loading ? (
-        <AdminMessageSkeleton />
-      ) : missing ? (
-        <p className="mt-8 border-t border-border py-4 text-muted mb-4">
-          This message is no longer available.
-        </p>
-      ) : error ? (
-        <button
-          className="min-h-[44px] px-4 py-[0.55rem] border border-accent rounded-[4px] font-mono cursor-pointer text-accent bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-          type="button"
-          onClick={() => void messageQuery.refetch()}
-        >
-          Retry
-        </button>
-      ) : (
-        message && (
-          <article className="grid gap-4 max-w-5xl rounded-[4px] border border-border bg-surface p-4">
-            <header className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-[1_1_18rem] min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 [&>time]:text-muted [&>time]:text-[0.85rem] [&>time]:[overflow-wrap:anywhere] [&>a]:[overflow-wrap:anywhere]">
-                <a
-                  className="text-accent underline-offset-[0.2em] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-                  href={`mailto:${message.visitor_email}`}
-                >
-                  {message.visitor_email}
-                </a>
-                <time dateTime={message.created_at}>
-                  {formatDate(message.created_at)}
-                </time>
-              </div>
-              <button
-                className="inline-flex min-h-10 items-center justify-center rounded-[4px] border border-[color-mix(in_srgb,var(--color-error)_40%,var(--color-border))] bg-transparent px-3 font-mono text-sm text-muted hover:border-error hover:text-error hover:bg-[color-mix(in_srgb,var(--color-error)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] disabled:cursor-not-allowed"
-                type="button"
-                aria-label="Delete message"
-                title="Delete message"
-                disabled={busy}
-                onClick={() => void handleDelete()}
-              >
-                Delete
-              </button>
-            </header>
-            <p className="m-0 text-muted text-[0.85rem]">
-              {notificationLabel(message.notification_status)}
-            </p>
-            {message.notification_status === "failed" && (
-              <p className="m-0 text-error" role="status">
-                The message was saved, but its email notification failed.
-              </p>
-            )}
-            <p className="m-0 py-3 border-y border-border whitespace-pre-wrap [overflow-wrap:anywhere]">
-              {message.message_body}
-            </p>
-          </article>
-        )
       )}
     </>
   );

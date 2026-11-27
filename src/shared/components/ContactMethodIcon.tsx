@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { PublicContactMethod } from "./types/content.ts";
+import type { PublicContactMethod } from "../../types/content.ts";
 
 export type ContactMethodIconName = PublicContactMethod["icon"];
 

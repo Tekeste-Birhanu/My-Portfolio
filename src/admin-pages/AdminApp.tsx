@@ -1,22 +1,20 @@
 import { Navigate, Route, Routes, useParams } from "react-router-dom";
-import { AdminAuthProvider } from "./admin/auth-context.tsx";
+import { AdminAuthProvider } from "./auth/AuthContext.tsx";
 import {
   AdminCallbackPage,
   AdminLoginPage,
   AdminReadyPage,
   PasswordRecoveryPage,
   RequireAdmin,
-} from "./admin/auth-pages.tsx";
+} from "./auth/AuthPages.tsx";
 import {
-  AdminProjectEditor,
   AdminProjectsPage,
-  AdminLayout,
-} from "./admin/projects-page.tsx";
-import { AdminProfilePage } from "./admin/profile-page.tsx";
-import {
-  AdminContactPage,
-  AdminMessageDetailPage,
-} from "./admin/contact-page.tsx";
+} from "./projects/ProjectsPage.tsx";
+import { AdminProjectEditor } from "./projects/ProjectEditor.tsx";
+import { AdminLayout } from "./shared/AdminLayout.tsx";
+import { AdminProfilePage } from "./profile/ProfilePage.tsx";
+import { AdminContactPage } from "./contact/ContactPage.tsx";
+import { AdminMessageDetailPage } from "./contact/MessageDetailPage.tsx";
 
 function LegacyContactRouteRedirect() {
   const { messageId } = useParams();
@@ -44,7 +42,11 @@ function AdminRoutes() {
         <Route path="projects" element={<AdminProjectsPage />} />
         <Route path="projects/new" element={<AdminProjectEditor isNew />} />
         <Route path="projects/:projectId" element={<AdminProjectEditor />} />
-        <Route path="profile" element={<AdminProfilePage />} />
+        <Route path="about" element={<AdminProfilePage />} />
+        <Route
+          path="profile"
+          element={<Navigate to="/admin/about" replace />}
+        />
         <Route path="contact" element={<AdminContactPage />} />
         <Route path="contact/:messageId" element={<AdminMessageDetailPage />} />
         <Route path="mailbox" element={<LegacyContactRouteRedirect />} />
@@ -68,7 +70,7 @@ export default function AdminApp() {
         Skip to content
       </a>
       <main
-        className="main-content mx-auto w-[min(100%_-_2rem,92rem)] min-h-[calc(100vh_-_9rem)] pt-[4.25rem] min-[1024px]:pt-0 max-[639px]:min-h-[calc(100vh_-_8rem)] max-[767px]:pb-[calc(4.25rem_+_max(1rem,env(safe-area-inset-bottom))_+_1rem)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+        className="admin-workspace main-content mx-auto w-[min(100%_-_2rem,92rem)] min-h-[calc(100vh_-_9rem)] pt-[4.25rem] min-[1024px]:pt-0 max-[639px]:min-h-[calc(100vh_-_8rem)] max-[767px]:pb-[calc(4.25rem_+_max(1rem,env(safe-area-inset-bottom))_+_1rem)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
         id="main-content"
         tabIndex={-1}
       >

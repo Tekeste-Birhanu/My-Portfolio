@@ -62,17 +62,6 @@
     }
   }
 
-  @keyframes brand-dot-blink {
-    0%,
-    72%,
-    100% {
-      opacity: 1;
-    }
-    82%,
-    90% {
-      opacity: 0.08;
-    }
-  }
 }
 
 @layer base {
@@ -138,5 +127,27 @@
   label,
   time {
     font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .admin-workspace :is(button, a, label)[class~="border-accent"]:not(.bg-accent),
+  .admin-workspace :is(button, a, label)[class~="border-error"] {
+    border-color: var(--color-border);
+  }
+
+  .admin-workspace :is(button, a, label)[class~="border-accent"].text-accent:hover,
+  .admin-workspace :is(button, a, label)[class~="border-accent"].text-accent:focus-visible,
+  .admin-workspace :is(button, a, label)[class~="border-accent"].text-accent:focus-within {
+    border-color: var(--color-accent);
+  }
+
+  .admin-workspace :is(button, a, label)[class~="border-accent"].text-error:hover,
+  .admin-workspace :is(button, a, label)[class~="border-accent"].text-error:focus-visible,
+  .admin-workspace :is(button, a, label)[class~="border-accent"].text-error:focus-within,
+  .admin-workspace :is(button, a, label)[class~="border-error"].text-error:hover,
+  .admin-workspace :is(button, a, label)[class~="border-error"].text-error:focus-visible,
+  .admin-workspace :is(button, a, label)[class~="border-error"].text-error:focus-within {
+    border-color: var(--color-error);
   }
 }

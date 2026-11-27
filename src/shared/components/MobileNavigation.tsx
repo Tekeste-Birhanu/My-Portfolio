@@ -65,9 +65,9 @@ export function MobileNavigation({
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-0 top-0 z-20 bg-[color-mix(in_srgb,var(--color-bg)_94%,transparent)] shadow-[0_4px_12px_-6px_rgb(0_0_0_/_0.3)] backdrop-blur-md min-[1024px]:hidden"
+      className="fixed inset-x-0 top-0 z-20 border-b border-b-[color-mix(in_srgb,var(--color-border)_65%,transparent)] bg-[color-mix(in_srgb,var(--color-bg)_94%,transparent)] shadow-[0_4px_12px_-6px_rgb(0_0_0_/_0.3)] backdrop-blur-md min-[1024px]:hidden"
     >
-      <div className="mx-auto flex h-[4.25rem] w-[min(100%_-_2rem,72rem)] items-center justify-between">
+      <div className="mx-auto flex h-16 w-[min(100%_-_2rem,72rem)] items-center justify-between">
         <Link
           to={brandTo}
           aria-label={brandLabel}
@@ -85,15 +85,6 @@ export function MobileNavigation({
           >
             <polygon points="9,9 39,9 39,13 35,17 9,17" fill="currentColor" />
             <polygon points="20,17 28,17 28,35 24,39 20,39" fill="#4caf8a" />
-            <rect
-              x="31"
-              y="33"
-              width="6"
-              height="6"
-              rx="1"
-              fill="#4caf8a"
-              className="[animation:brand-dot-blink_3s_ease-in-out_infinite] motion-reduce:[animation:none]"
-            />
           </svg>
         </Link>
         <button
@@ -103,7 +94,7 @@ export function MobileNavigation({
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
-          className="grid size-11 place-items-center rounded-standard border-0 bg-transparent text-text hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
+          className="grid size-11 place-items-center rounded-standard border-0 bg-transparent text-text active:bg-transparent [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-control-border focus-visible:outline-offset-4"
         >
           <svg
             width="26"
@@ -131,7 +122,7 @@ export function MobileNavigation({
         <div className="min-h-0 overflow-hidden">
           <nav
             aria-label="Mobile main navigation"
-            className="mx-auto box-border max-h-[calc(100dvh_-_4.25rem)] w-[min(100%_-_2rem,72rem)] overflow-y-auto pb-4 pl-8 pr-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="mx-auto box-border max-h-[calc(100dvh_-_4rem)] w-[min(100%_-_2rem,72rem)] overflow-y-auto pb-4 pl-8 pr-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {items.map((item) => (
               <Link

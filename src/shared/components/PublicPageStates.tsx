@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ProjectDetailSkeleton } from "./skeletons.tsx";
+import { ProjectDetailSkeleton } from "./Skeletons.tsx";
 
 interface PageLayoutProps {
   eyebrow?: string;
@@ -24,7 +24,7 @@ export function PageLayout({
       className={`py-[clamp(2rem,4vw,3rem)] max-[639px]:py-8${panel ? " min-[1024px]:pt-0" : ""}`}
       aria-labelledby="page-title"
     >
-      {backToProjects && (
+      {backToProjects && !panel && (
         <BackToProjectsLink className="mb-4 inline-flex min-h-11 items-center gap-0 font-mono font-semibold no-underline" />
       )}
       {eyebrow && (
@@ -39,6 +39,9 @@ export function PageLayout({
             : undefined
         }
       >
+        {backToProjects && panel && (
+          <BackToProjectsLink className="mb-4 inline-flex min-h-11 items-center gap-0 font-mono font-semibold no-underline" />
+        )}
         {titleAside ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1

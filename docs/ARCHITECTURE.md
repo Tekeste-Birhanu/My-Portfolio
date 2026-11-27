@@ -11,6 +11,13 @@ Single-page React application built with TypeScript and Vite. Public pages read 
 - Brevo SMTP API for contact notifications.
 - Vitest for unit tests; TypeScript compiler for typechecking.
 
+## Source organization
+
+- `src/main.tsx` configures providers and top-level routing, and lazy-loads the public and admin applications directly from `src/public-pages` and `src/admin-pages`.
+- `src/public-pages` groups public route composition and page sections by visitor-facing area: `home`, `projects`, `about`, and `contact`.
+- `src/admin-pages` groups protected pages by feature, with authentication and shared admin layout under their own folders.
+- `src/shared/components` contains UI used across public and admin pages. `src/lib` contains Supabase data access and domain operations; `src/types` contains shared and generated database types.
+
 ## Data flow
 
 - Public content helpers query Supabase, map rows to page models, and use a small browser cache for public project data.

@@ -2,11 +2,11 @@ import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { adminQueryClient } from './admin/query-client.ts';
-import { ConfirmProvider, ToastProvider } from './toast.tsx';
+import { adminQueryClient } from './admin-pages/shared/query-client.ts';
+import { ConfirmProvider, ToastProvider } from './shared/components/Toast.tsx';
 import './styles.css';
-const App = lazy(() => import('./App.tsx'));
-const AdminApp = lazy(() => import('./admin.tsx'));
+const App = lazy(() => import('./public-pages/PublicApp.tsx'));
+const AdminApp = lazy(() => import('./admin-pages/AdminApp.tsx'));
 
 function RouteLoading() {
   return (

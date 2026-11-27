@@ -9,12 +9,12 @@
 | `/admin` | Administrator sign-in | Public entry; auth required for dashboard |
 | `/admin/projects` | Project list and ordering | Designated admin |
 | `/admin/projects/new`, `/admin/projects/:projectId` | Create or edit a project | Designated admin |
-| `/admin/profile` | Edit profile, experience, skills, and photo | Designated admin |
+| `/admin/about` | Edit profile, experience, skills, and photo | Designated admin |
 | `/admin/contact` | Edit contact methods and manage messages | Designated admin |
 | `/admin/contact/:messageId` | Read a visitor message | Designated admin |
 | `/admin/reset-password` | Recover or update password | Auth flow |
 
-`/projects`, `/about`, and `/contact` redirect to their home page sections. Old `/admin/mailbox` paths redirect to Contact.
+`/projects`, `/about`, and `/contact` redirect to their home page sections. Old `/admin/profile` and `/admin/mailbox` paths redirect to their current admin routes.
 
 ## Visitor journeys
 

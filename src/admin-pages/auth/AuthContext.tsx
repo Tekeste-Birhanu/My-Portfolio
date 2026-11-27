@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import { supabase } from '../lib/supabase.ts';
-import { adminQueryClient } from './query-client.ts';
+import { supabase } from '../../lib/supabase.ts';
+import { adminQueryClient } from '../shared/query-client.ts';
 
 type AuthStatus = 'checking' | 'signed_out' | 'admin' | 'error';
 type AuthIssue = 'email_unverified' | 'not_admin' | null;
@@ -22,7 +22,10 @@ interface AdminAuthValue {
 const AdminAuthContext = createContext<AdminAuthValue | null>(null);
 const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
 const LAST_ACTIVITY_KEY = 'portfolio-admin-last-activity';
-const AUTH_REDIRECT_ORIGIN = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/+$/, '');
+const AUTH_REDIRECT_ORIGIN = new URL(
+  import.meta.env.VITE_SITE_URL || window.location.origin,
+  window.location.origin,
+).origin;
 
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>('checking');
