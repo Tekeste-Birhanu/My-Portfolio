@@ -16,6 +16,8 @@
 
 `/projects`, `/about`, and `/contact` redirect to their home page sections. Old `/admin/profile` and `/admin/mailbox` paths redirect to their current admin routes.
 
+Unknown public paths and unknown `/admin/...` paths show separate, styled 404 pages. Unexpected route rendering or lazy-module loading failures show a friendly recovery page; it reports when the browser is offline and offers retry and a route-appropriate home link. Temporary data-service errors remain within their page or section and provide retry where available.
+
 ## Visitor journeys
 
 1. Visitors browse the home page and jump to About, Projects, or Contact.

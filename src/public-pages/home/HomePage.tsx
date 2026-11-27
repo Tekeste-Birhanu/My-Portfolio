@@ -364,7 +364,7 @@ export function HomePage() {
           </ul>
         </div>
         <Link
-          className="hero-scroll-cue absolute bottom-3 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-accent [font-family:var(--font-mono)] text-sm tracking-[0.08em] no-underline [transition:opacity_180ms_ease,visibility_0s_linear_180ms] min-[768px]:bottom-6 min-[768px]:flex [@media(max-height:639px)]:hidden [html.has-scrolled-past-hero_&]:pointer-events-none [html.has-scrolled-past-hero_&]:invisible [html.has-scrolled-past-hero_&]:opacity-0 underline-offset-[0.2em] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+          className="hero-scroll-cue absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-accent [font-family:var(--font-mono)] text-sm tracking-[0.08em] no-underline [transition:opacity_180ms_ease,visibility_0s_linear_180ms] min-[768px]:bottom-6 [@media(max-height:639px)]:hidden [html.has-scrolled-past-hero_&]:pointer-events-none [html.has-scrolled-past-hero_&]:invisible [html.has-scrolled-past-hero_&]:opacity-0 underline-offset-[0.2em] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
           to="/#projects"
           aria-label="Go to Featured Projects"
         >
@@ -374,7 +374,7 @@ export function HomePage() {
           >
             ↓
           </span>
-          <span>Explore my work</span>
+          <span className="hidden min-[768px]:inline">Explore my work</span>
         </Link>
       </section>
       <ProjectsSection

@@ -17,6 +17,7 @@ Single-page React application built with TypeScript and Vite. Public pages read 
 - `src/public-pages` groups public route composition and page sections by visitor-facing area: `home`, `projects`, `about`, and `contact`.
 - `src/admin-pages` groups protected pages by feature, with authentication and shared admin layout under their own folders.
 - `src/shared/components` contains UI used across public and admin pages. `src/lib` contains Supabase data access and domain operations; `src/types` contains shared and generated database types.
+- The top-level data router supplies a shared route error page for render and lazy-import failures. Public and admin apps handle unknown URLs with separate 404 pages; page and section data failures keep their local retry states.
 
 ## Data flow
 
@@ -34,3 +35,32 @@ Local frontend settings are read from `.env` or `.env.local` (`VITE_SUPABASE_URL
 ## Deployment
 
 Vite produces the static site for Cloudflare Pages. Supabase schema, storage policies, auth settings, and Edge Function secrets are configured separately. Contact email delivery depends on valid Brevo secrets and sender configuration.
+
+```text
++-----------------------+   deploys built static site   +-----------------------+
+|    Vite build output  | ----------------------------> |   Cloudflare Pages    |
++-----------------------+                                |       (hosting)       |
+                                                         +-----------+-----------+
+                                                                     | serves app
+                                                                     v
+                                                         +-----------------------+
+                                                         |        Web App        |
+                                                         |    (visitor/admin)    |
+                                                         +-----------+-----------+
+                                                                     |
+                                               content, auth, storage,|
+                                               contact submissions   |
+                                                                     v
+                                                         +-----------------------+
+                                                         |       Supabase        |
+                                                         | DB, Auth, Storage,    |
+                                                         | submit-contact        |
+                                                         +-----------+-----------+
+                                                                     |
+                                                        contact email|
+                                                                     v
+                                                         +-----------------------+
+                                                         |         Brevo         |
+                                                         |  email notification   |
+                                                         +-----------------------+
+```

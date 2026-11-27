@@ -3,10 +3,10 @@ import { AdminAuthProvider } from "./auth/AuthContext.tsx";
 import {
   AdminCallbackPage,
   AdminLoginPage,
-  AdminReadyPage,
   PasswordRecoveryPage,
   RequireAdmin,
 } from "./auth/AuthPages.tsx";
+import { AdminNotFoundPage } from "../shared/components/PublicPageStates.tsx";
 import {
   AdminProjectsPage,
 } from "./projects/ProjectsPage.tsx";
@@ -54,8 +54,8 @@ function AdminRoutes() {
           path="mailbox/:messageId"
           element={<LegacyContactRouteRedirect />}
         />
-        <Route path="*" element={<AdminReadyPage />} />
       </Route>
+      <Route path="*" element={<AdminNotFoundPage />} />
     </Routes>
   );
 }

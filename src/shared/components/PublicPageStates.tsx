@@ -9,6 +9,7 @@ interface PageLayoutProps {
   children?: ReactNode;
   backToProjects?: boolean;
   panel?: boolean;
+  animated?: boolean;
 }
 
 export function PageLayout({
@@ -18,10 +19,11 @@ export function PageLayout({
   children,
   backToProjects = false,
   panel = false,
+  animated = false,
 }: PageLayoutProps) {
   return (
     <section
-      className={`py-[clamp(2rem,4vw,3rem)] max-[639px]:py-8${panel ? " min-[1024px]:pt-0" : ""}`}
+      className={`py-[clamp(2rem,4vw,3rem)] max-[639px]:py-8${panel ? " min-[1024px]:pt-0" : ""}${animated ? " error-page-enter" : ""}`}
       aria-labelledby="page-title"
     >
       {backToProjects && !panel && (
@@ -106,6 +108,7 @@ export function NotFoundPage({ project = false }: { project?: boolean }) {
     <PageLayout
       eyebrow="404"
       title={project ? "Project not found" : "Page not found"}
+      animated
     >
       <p className="mt-5 max-w-[62ch] text-lg text-muted mb-4">
         {project
@@ -118,6 +121,30 @@ export function NotFoundPage({ project = false }: { project?: boolean }) {
       >
         Go to Home <span aria-hidden="true">→</span>
       </Link>
+    </PageLayout>
+  );
+}
+
+export function AdminNotFoundPage() {
+  return (
+    <PageLayout eyebrow="404 · Administrator" title="Admin page not found" animated>
+      <p className="mb-4 mt-5 max-w-[62ch] text-lg text-muted">
+        That address doesn’t match a page in the admin area.
+      </p>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Link
+          className="inline-flex min-h-11 items-center font-mono font-semibold text-accent underline-offset-[0.2em] hover:underline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+          to="/admin"
+        >
+          Admin sign in
+        </Link>
+        <Link
+          className="inline-flex min-h-11 items-center font-mono font-semibold text-accent underline-offset-[0.2em] hover:underline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+          to="/"
+        >
+          Portfolio home
+        </Link>
+      </div>
     </PageLayout>
   );
 }
@@ -163,7 +190,7 @@ export function ServiceUnavailablePage({
   onRetry?: () => void;
 }) {
   return (
-    <PageLayout eyebrow="Temporary issue" title="Content can’t load right now">
+    <PageLayout eyebrow="Temporary issue" title="Content can’t load right now" animated>
       <p className="mt-5 max-w-[62ch] text-lg text-muted mb-4" role="alert">
         {message}
       </p>
