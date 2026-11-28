@@ -13,6 +13,12 @@ export type ContactInputResult =
   | { ok: true; value: ValidContactInput }
   | { ok: false };
 
+export function getClientIp(request: Request): string | null {
+  const forwardedFor = request.headers.get('x-forwarded-for');
+  const clientIp = forwardedFor?.split(',')[0]?.trim();
+  return clientIp || null;
+}
+
 export async function readBoundedJson(
   request: Request,
   maxBytes = MAX_CONTACT_REQUEST_BYTES,

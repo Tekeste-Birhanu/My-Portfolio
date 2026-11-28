@@ -529,6 +529,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      consume_contact_submission_limit: {
+        Args: { p_client_ip: string }
+        Returns: number
+      }
       delete_admin_technology: {
         Args: { p_confirmed_project_count?: number | null; p_technology_id: string }
         Returns: Json

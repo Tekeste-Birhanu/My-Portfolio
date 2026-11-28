@@ -18,6 +18,7 @@ Supabase Postgres is the source of truth. The generated TypeScript database mode
 
 - `visitor_messages`: submitted email and message, creation time, read state, notification status, and notification attempt time. Public clients cannot insert messages directly; the Edge Function uses the service role.
 - `admin_config`: identifies the single designated administrator by auth user ID.
+- `private.contact_submission_rate_limits`: private per-IP counters for the public contact form. The service-role-only `consume_contact_submission_limit` function permits five submissions per 15-minute window and old counters are pruned after 24 hours. The table is not exposed through the Data API.
 
 All content tables use UUID identifiers except the single-row home/profile records, which use a checked boolean key. Public reads are allowed for portfolio content. Writes are restricted by RLS to the designated administrator. Visitor messages are readable and manageable only by that administrator.
 

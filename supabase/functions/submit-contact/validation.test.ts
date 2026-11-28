@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { readBoundedJson, validateContactInput } from './validation.ts';
+import { getClientIp, readBoundedJson, validateContactInput } from './validation.ts';
+
+describe('getClientIp', () => {
+  it('uses the first forwarded address', () => {
+    const request = new Request('https://example.test', {
+      headers: { 'x-forwarded-for': ' 203.0.113.7, 10.0.0.2' },
+    });
+
+    expect(getClientIp(request)).toBe('203.0.113.7');
+  });
+
+  it('returns null when the gateway did not provide an address', () => {
+    expect(getClientIp(new Request('https://example.test'))).toBeNull();
+  });
+});
 
 function requestWithBody(body: string, headers: Record<string, string> = {}) {
   return new Request('https://portfolio.example/contact', {

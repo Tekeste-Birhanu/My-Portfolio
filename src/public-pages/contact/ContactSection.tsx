@@ -67,7 +67,14 @@ export function ContactSection({
         "success",
         "Your message has been saved. Thank you for reaching out.",
       );
-    } catch {
+    } catch (error) {
+      if (error instanceof Error && error.message === "CONTACT_RATE_LIMITED") {
+        toast(
+          "error",
+          "Several messages were sent recently. Please wait before trying again.",
+        );
+        return;
+      }
       toast(
         "error",
         fallbackEmail

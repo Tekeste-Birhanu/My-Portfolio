@@ -1,6 +1,6 @@
 import { withSupabase } from 'npm:@supabase/server@1';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
-import { readBoundedJson, validateContactInput } from './validation.ts';
+import { getClientIp, readBoundedJson, validateContactInput } from './validation.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -8,10 +8,10 @@ const corsHeaders = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-function jsonResponse(body: Record<string, unknown>, status = 200) {
+function jsonResponse(body: Record<string, unknown>, status = 200, extraHeaders: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8' },
+    headers: { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders },
   });
 }
 
@@ -97,6 +97,25 @@ Deno.serve(withSupabase({ auth: 'none', cors: { headers: corsHeaders } }, async 
     return jsonResponse({ error: 'Enter a valid email address and a message of up to 5,000 characters.' }, 400);
   }
   const { visitorEmail, messageBody } = validated.value;
+
+  const clientIp = getClientIp(request);
+  if (!clientIp) {
+    return jsonResponse({ error: 'The contact service is temporarily unavailable.' }, 503);
+  }
+
+  const { data: retryAfterSeconds, error: rateLimitError } = await supabaseAdmin
+    .rpc('consume_contact_submission_limit', { p_client_ip: clientIp });
+  if (rateLimitError) {
+    console.error(`Contact rate limit check failed (${rateLimitError.code ?? 'unknown'}).`);
+    return jsonResponse({ error: 'The contact service is temporarily unavailable.' }, 503);
+  }
+  if (retryAfterSeconds > 0) {
+    return jsonResponse(
+      { error: 'Too many messages were sent recently. Please wait before trying again.' },
+      429,
+      { 'Retry-After': String(retryAfterSeconds) },
+    );
+  }
 
   const brevoApiKey = Deno.env.get('BREVO_API_KEY');
   const senderEmail = Deno.env.get('BREVO_SENDER_EMAIL');
