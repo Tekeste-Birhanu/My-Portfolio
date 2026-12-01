@@ -8,7 +8,7 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import { Reveal } from "./Reveal.tsx";
 import { SectionLoadError } from "./SectionLoadError.tsx";
-import { AboutContent } from "../about/AboutSection.tsx";
+import { AboutContent, ProfilePortrait } from "../about/AboutSection.tsx";
 import { ProjectsSection } from "../projects/ProjectsSection.tsx";
 import { ContactSection } from "../contact/ContactSection.tsx";
 import {
@@ -37,7 +37,7 @@ const loadPublicContact = () =>
     getPublicContact(),
   );
 
-const HERO_ROLE = "Web Developer";
+const HERO_ROLE = "Full-Stack Web Developer";
 const HERO_INTRO =
   "Learning by building, growing with every project, and exploring new ways to create smarter digital experiences – from building intuitive interfaces to exploring AI-powered solutions.";
 const HERO_TECH_STACK = [
@@ -184,6 +184,7 @@ export function HomePage() {
   const aboutData = useDeferredPublicContent(
     loadPublicAbout,
     getCachedPublicAbout,
+    true,
   );
   const contactData = useDeferredPublicContent(
     loadPublicContact,
@@ -276,92 +277,99 @@ export function HomePage() {
         id="home"
         aria-labelledby="home-title"
       >
-        <div className="-translate-y-[22px] flex w-full min-w-0 max-w-[56rem] flex-col items-start text-left min-[640px]:items-center min-[640px]:text-center min-[1024px]:translate-y-0">
-          <h1
-            className="hero-intro m-0 max-w-full text-balance font-mono text-[clamp(2rem,5.5vw,4.1rem)] font-bold leading-[1.08] tracking-[-0.06em] text-text [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
-            style={{ "--intro-delay": "0ms" } as CSSProperties}
-            id="home-title"
-          >
-            {SITE_OWNER_NAME}
-          </h1>
-          <p
-            className="hero-intro mt-5 mb-0 font-mono text-[clamp(1.35rem,2.8vw,1.85rem)] font-semibold tracking-[-0.02em] text-accent-hover [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
-            style={{ "--intro-delay": "100ms" } as CSSProperties}
-          >
-            <span className="inline-block min-w-[13ch] whitespace-nowrap bg-gradient-to-r from-accent to-sky-400 bg-clip-text text-transparent">
-              {visibleRole}
-              <span
-                className="hero-role-cursor ml-[0.2em] inline-block h-[0.9em] w-[2px] translate-y-[0.1em] bg-accent [animation:hero-cursor-blink_1s_steps(1,end)_infinite] motion-reduce:[animation:none]"
-                aria-hidden="true"
-              />
-            </span>
-          </p>
-          <p
-            className="hero-intro mt-7 mb-0 max-w-[52ch] text-pretty text-base leading-[1.85] text-muted min-[640px]:text-lg [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
-            style={{ "--intro-delay": "200ms" } as CSSProperties}
-          >
-            {HERO_INTRO}
-          </p>
-          <div
-            className="hero-intro mt-8 flex w-full flex-row items-stretch justify-start gap-2 min-[400px]:w-auto min-[640px]:justify-center [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
-            style={{ "--intro-delay": "300ms" } as CSSProperties}
-          >
-            <Link
-              className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-[4px] border border-accent bg-accent px-2 py-2 font-mono text-xs font-semibold text-on-accent no-underline transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 min-[400px]:flex-initial min-[400px]:gap-2 min-[400px]:px-4 min-[400px]:text-sm"
-              to="/#projects"
+        <div className="-translate-y-[22px] grid w-full min-w-0 max-w-[80rem] grid-cols-1 items-center justify-center gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(12rem,18rem)] min-[900px]:gap-8 min-[1200px]:grid-cols-[minmax(0,52rem)_18rem] min-[1024px]:-translate-y-1">
+          <div className="flex w-full min-w-0 flex-col items-start text-left min-[640px]:items-center min-[640px]:text-center min-[900px]:items-start min-[900px]:text-left">
+            <h1
+              className="hero-intro m-0 max-w-full text-balance font-mono text-[clamp(2rem,5.2vw,3.8rem)] font-bold leading-[1.08] tracking-[-0.06em] text-text [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
+              style={{ "--intro-delay": "0ms" } as CSSProperties}
+              id="home-title"
             >
-              View projects
-              <svg
-                className="size-4"
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 10h11m-4-4 4 4-4 4" />
-              </svg>
-            </Link>
-            <a
-              className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-[4px] border border-border bg-surface px-2 py-2 font-mono text-xs font-medium text-text no-underline transition-colors hover:border-control-border hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 min-[400px]:flex-initial min-[400px]:gap-2 min-[400px]:px-4 min-[400px]:text-sm"
-              href="https://github.com/Tekeste-Birhanu"
-              target="_blank"
-              rel="noreferrer"
+              {SITE_OWNER_NAME}
+            </h1>
+            <p
+              className="hero-intro mt-5 mb-0 font-mono text-[clamp(1.35rem,2.8vw,1.85rem)] font-semibold tracking-[-0.02em] text-accent-hover [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
+              style={{ "--intro-delay": "100ms" } as CSSProperties}
             >
-              <svg
-                className="size-[18px] flex-none"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-                fill="currentColor"
+              <span className="inline-block min-w-[13ch] whitespace-nowrap bg-gradient-to-r from-accent to-sky-400 bg-clip-text text-transparent">
+                {visibleRole}
+                <span
+                  className="hero-role-cursor ml-[0.2em] inline-block h-[0.9em] w-[2px] translate-y-[0.1em] bg-accent [animation:hero-cursor-blink_1s_steps(1,end)_infinite] motion-reduce:[animation:none]"
+                  aria-hidden="true"
+                />
+              </span>
+            </p>
+            <p
+              className="hero-intro mt-7 mb-0 max-w-[52ch] text-pretty text-base leading-[1.85] text-muted min-[640px]:text-lg [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
+              style={{ "--intro-delay": "200ms" } as CSSProperties}
+            >
+              {HERO_INTRO}
+            </p>
+            <div
+              className="hero-intro mt-8 flex w-full flex-row items-stretch justify-start gap-2 min-[400px]:w-auto min-[640px]:justify-center min-[900px]:justify-start [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
+              style={{ "--intro-delay": "300ms" } as CSSProperties}
+            >
+              <Link
+                className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-[4px] border border-accent bg-accent px-2 py-2 font-mono text-xs font-semibold text-on-accent no-underline transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 min-[400px]:flex-initial min-[400px]:gap-2 min-[400px]:px-4 min-[400px]:text-sm"
+                to="/#projects"
               >
-                <path d="M12 .297a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.33-1.77-1.33-1.77-1.09-.75.08-.74.08-.74 1.2.08 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.32.47-2.39 1.24-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .297Z" />
-              </svg>
-              My GitHub
-            </a>
-          </div>
+                View projects
+                <svg
+                  className="size-4"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 10h11m-4-4 4 4-4 4" />
+                </svg>
+              </Link>
+              <a
+                className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-[4px] border border-border bg-surface px-2 py-2 font-mono text-xs font-medium text-text no-underline transition-colors hover:border-control-border hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 min-[400px]:flex-initial min-[400px]:gap-2 min-[400px]:px-4 min-[400px]:text-sm"
+                href="https://github.com/Tekeste-Birhanu"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg
+                  className="size-[18px] flex-none"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                  fill="currentColor"
+                >
+                  <path d="M12 .297a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.33-1.77-1.33-1.77-1.09-.75.08-.74.08-.74 1.2.08 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.32.47-2.39 1.24-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .297Z" />
+                </svg>
+                My GitHub
+              </a>
+            </div>
 
-          <ul
-            className="hero-intro mt-7 mb-0 flex w-full min-w-0 list-none flex-wrap justify-start gap-2 p-0 min-[640px]:justify-center [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
-            style={{ "--intro-delay": "400ms" } as CSSProperties}
-            onAnimationEnd={(event) => {
-              if (event.animationName === "home-hero-intro")
-                document.documentElement.classList.add("hero-intro-played");
-            }}
-            aria-label="Tech stack"
-          >
-            {HERO_TECH_STACK.map((technology) => (
-              <li
-                className="group inline-flex min-h-9 max-w-full items-center gap-2 rounded-[4px] border border-border bg-surface px-3 py-1.5 font-mono text-sm leading-[1.35] text-muted transition-colors hover:border-control-border hover:bg-surface-subtle hover:text-text [overflow-wrap:anywhere]"
-                key={technology}
-              >
-                <TechnologyIcon technology={technology} />
-                {technology}
-              </li>
-            ))}
-          </ul>
+            <ul
+              className="hero-intro mt-7 mb-0 flex w-full min-w-0 list-none flex-wrap justify-start gap-2 p-0 min-[640px]:justify-center min-[900px]:justify-start [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
+              style={{ "--intro-delay": "400ms" } as CSSProperties}
+              onAnimationEnd={(event) => {
+                if (event.animationName === "home-hero-intro")
+                  document.documentElement.classList.add("hero-intro-played");
+              }}
+              aria-label="Tech stack"
+            >
+              {HERO_TECH_STACK.map((technology) => (
+                <li
+                  className="group inline-flex min-h-9 max-w-full items-center gap-2 rounded-[4px] border border-border bg-surface px-3 py-1.5 font-mono text-sm leading-[1.35] text-muted transition-colors hover:border-control-border hover:bg-surface-subtle hover:text-text [overflow-wrap:anywhere]"
+                  key={technology}
+                >
+                  <TechnologyIcon technology={technology} />
+                  {technology}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="order-first mx-auto w-full max-w-[9rem] min-[640px]:max-w-[11rem] min-[900px]:order-last min-[900px]:max-w-[18rem] min-[900px]:-translate-y-6">
+            <ProfilePortrait
+              photoUrl={aboutData.data?.profile.photoUrl ?? ""}
+            />
+          </div>
         </div>
         <Link
           className="hero-scroll-cue absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-accent [font-family:var(--font-mono)] text-sm tracking-[0.08em] no-underline [transition:opacity_180ms_ease,visibility_0s_linear_180ms] min-[768px]:bottom-6 [@media(max-height:639px)]:hidden [html.has-scrolled-past-hero_&]:pointer-events-none [html.has-scrolled-past-hero_&]:invisible [html.has-scrolled-past-hero_&]:opacity-0 underline-offset-[0.2em] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"

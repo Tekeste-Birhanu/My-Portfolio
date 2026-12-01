@@ -1,12 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
 
-type RevealProps = {
+type RevealProps = Omit<HTMLAttributes<HTMLElement>, "as"> & {
   as?: "div" | "section" | "article" | "h1" | "h2" | "h3";
-  className?: string;
   delay?: number;
-  id?: string;
-  children?: ReactNode;
   style?: CSSProperties;
 };
 

@@ -172,7 +172,7 @@ export function AdminProfilePage() {
       <ProfilePhotoEditor photoUrl={profilePhotoUrl} storagePath={data.profile.photo_storage_path} cleanupPending={data.profilePhotoCleanupPending} busy={busy} fetching={profileQuery.isFetching} photoAction={photoAction} setPhotoAction={setPhotoAction} run={run} confirm={confirm} onRetry={() => void profileQuery.refetch()} />
       </div>
 
-      <ProfileEntrySection kind="experience" title="Experience" items={data.experience} busy={busy} run={run} confirm={confirm} />
+      <ProfileEntrySection kind="experience" title="My Journey" items={data.experience} busy={busy} run={run} confirm={confirm} />
 
       <section className="grid content-start gap-[0.85rem] min-w-0 rounded-[4px] border border-border bg-surface p-4 [&>h2]:m-0 [&>h2]:text-[1.2rem] [&_h3]:m-0 [&_h3]:font-mono [&_h3]:text-base" aria-labelledby="profile-skills-title">
         <h2 className="font-mono font-medium leading-[1.25] text-text mt-0 mb-4 text-xl" id="profile-skills-title">Skills</h2>
