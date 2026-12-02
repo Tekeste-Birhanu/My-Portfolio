@@ -34,20 +34,20 @@ function Skills({
   );
   if (populatedCategories.length === 0) return null;
   return (
-    <div className="mt-0 grid gap-y-3">
+    <div className="mt-0 grid gap-3 min-[640px]:grid-cols-2">
       {populatedCategories.map((category, index) => (
         <Reveal
           as="div"
           delay={index * 100}
-          className="flex min-w-0 flex-nowrap items-baseline gap-x-3"
+          className="grid min-w-0 content-start gap-2 rounded-[4px] border border-border/30 bg-surface/45 p-3"
           key={category.id}
         >
-          <h4 className="m-0 shrink-0 font-mono font-bold text-accent-hover [overflow-wrap:anywhere]">
+          <h4 className="m-0 font-mono font-bold text-accent-hover [overflow-wrap:anywhere]">
             {category.name}
           </h4>
-          <ul className="m-0 flex min-w-0 flex-1 list-none flex-wrap gap-2 p-0 font-normal [overflow-wrap:anywhere]">
+          <ul className="m-0 flex min-w-0 list-none flex-wrap gap-2 p-0 font-normal [overflow-wrap:anywhere]">
             {category.skills.map((skill) => (
-              <li className="rounded-md border border-border/50 bg-transparent px-3 py-1 text-sm text-muted/90" key={skill.id}>
+              <li className="rounded-[4px] bg-bg px-2 py-0.5 text-xs text-muted min-[640px]:px-3 min-[640px]:py-1 min-[640px]:text-sm" key={skill.id}>
                 {skill.name}
               </li>
             ))}

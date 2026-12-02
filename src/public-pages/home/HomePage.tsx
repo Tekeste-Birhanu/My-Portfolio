@@ -39,7 +39,7 @@ const loadPublicContact = () =>
 
 const HERO_ROLE = "Full-Stack Web Developer";
 const HERO_INTRO =
-  "Learning by building, growing with every project, and exploring new ways to create smarter digital experiences – from building intuitive interfaces to exploring AI-powered solutions.";
+  "I learn by building projects, exploring AI-powered ideas, and turning concepts into practical digital experiences.";
 const HERO_TECH_STACK = [
   "React",
   "Node.js",
@@ -277,7 +277,7 @@ export function HomePage() {
         id="home"
         aria-labelledby="home-title"
       >
-        <div className="-translate-y-[22px] grid w-full min-w-0 max-w-[80rem] grid-cols-1 items-center justify-center gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(12rem,18rem)] min-[900px]:gap-8 min-[1200px]:grid-cols-[minmax(0,52rem)_18rem] min-[1024px]:-translate-y-1">
+        <div className="-translate-y-[22px] grid w-full min-w-0 max-w-[80rem] grid-cols-1 items-center justify-center gap-6 min-[640px]:gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(12rem,18rem)] min-[900px]:gap-8 min-[1200px]:grid-cols-[minmax(0,52rem)_18rem] min-[1024px]:-translate-y-1">
           <div className="flex w-full min-w-0 flex-col items-start text-left min-[640px]:items-center min-[640px]:text-center min-[900px]:items-start min-[900px]:text-left">
             <h1
               className="hero-intro m-0 max-w-full text-balance font-mono text-[clamp(2rem,5.2vw,3.8rem)] font-bold leading-[1.08] tracking-[-0.06em] text-text [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
@@ -287,10 +287,10 @@ export function HomePage() {
               {SITE_OWNER_NAME}
             </h1>
             <p
-              className="hero-intro mt-5 mb-0 font-mono text-[clamp(1.35rem,2.8vw,1.85rem)] font-semibold tracking-[-0.02em] text-accent-hover [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
+              className="hero-intro mt-5 mb-0 font-mono text-[clamp(1.15rem,5vw,1.6rem)] font-semibold tracking-[-0.02em] text-accent-hover min-[640px]:text-[clamp(1.35rem,2.8vw,1.85rem)] [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
               style={{ "--intro-delay": "100ms" } as CSSProperties}
             >
-              <span className="inline-block min-w-[13ch] whitespace-nowrap bg-gradient-to-r from-accent to-sky-400 bg-clip-text text-transparent">
+              <span className="inline-block min-w-0 whitespace-normal bg-gradient-to-r from-accent to-sky-400 bg-clip-text text-transparent min-[640px]:min-w-[13ch] min-[640px]:whitespace-nowrap">
                 {visibleRole}
                 <span
                   className="hero-role-cursor ml-[0.2em] inline-block h-[0.9em] w-[2px] translate-y-[0.1em] bg-accent [animation:hero-cursor-blink_1s_steps(1,end)_infinite] motion-reduce:[animation:none]"
@@ -346,7 +346,7 @@ export function HomePage() {
             </div>
 
             <ul
-              className="hero-intro mt-7 mb-0 flex w-full min-w-0 list-none flex-wrap justify-start gap-2 p-0 min-[640px]:justify-center min-[900px]:justify-start [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
+              className="hero-intro mt-5 mb-0 flex w-full min-w-0 list-none flex-wrap justify-start gap-2 p-0 min-[640px]:mt-7 min-[640px]:justify-center min-[900px]:justify-start [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
               style={{ "--intro-delay": "400ms" } as CSSProperties}
               onAnimationEnd={(event) => {
                 if (event.animationName === "home-hero-intro")
@@ -356,7 +356,7 @@ export function HomePage() {
             >
               {HERO_TECH_STACK.map((technology) => (
                 <li
-                  className="group inline-flex min-h-9 max-w-full items-center gap-2 rounded-[4px] border border-border bg-surface px-3 py-1.5 font-mono text-sm leading-[1.35] text-muted transition-colors hover:border-control-border hover:bg-surface-subtle hover:text-text [overflow-wrap:anywhere]"
+                  className="group inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-[4px] border border-border bg-surface px-2 py-1 font-mono text-xs leading-[1.35] text-muted transition-colors hover:border-control-border hover:bg-surface-subtle hover:text-text [overflow-wrap:anywhere] min-[640px]:min-h-9 min-[640px]:gap-2 min-[640px]:px-3 min-[640px]:py-1.5 min-[640px]:text-sm"
                   key={technology}
                 >
                   <TechnologyIcon technology={technology} />
@@ -364,6 +364,13 @@ export function HomePage() {
                 </li>
               ))}
             </ul>
+            <Link
+              className="mt-2 inline-flex size-10 items-center justify-center self-center rounded-full text-accent no-underline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 min-[640px]:mt-6 min-[768px]:hidden"
+              to="/#projects"
+              aria-label="Explore my work"
+            >
+              <span className="text-2xl leading-none motion-safe:animate-hero-scroll-bounce" aria-hidden="true">↓</span>
+            </Link>
           </div>
           <div className="order-first mx-auto w-full max-w-[9rem] min-[640px]:max-w-[11rem] min-[900px]:order-last min-[900px]:max-w-[18rem] min-[900px]:-translate-y-6">
             <ProfilePortrait
@@ -372,7 +379,7 @@ export function HomePage() {
           </div>
         </div>
         <Link
-          className="hero-scroll-cue absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-accent [font-family:var(--font-mono)] text-sm tracking-[0.08em] no-underline [transition:opacity_180ms_ease,visibility_0s_linear_180ms] min-[768px]:bottom-6 [@media(max-height:639px)]:hidden [html.has-scrolled-past-hero_&]:pointer-events-none [html.has-scrolled-past-hero_&]:invisible [html.has-scrolled-past-hero_&]:opacity-0 underline-offset-[0.2em] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+          className="hero-scroll-cue absolute bottom-3 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-accent [font-family:var(--font-mono)] text-sm tracking-[0.08em] no-underline [transition:opacity_180ms_ease,visibility_0s_linear_180ms] min-[768px]:flex min-[768px]:bottom-6 [@media(max-height:639px)]:hidden [html.has-scrolled-past-hero_&]:pointer-events-none [html.has-scrolled-past-hero_&]:invisible [html.has-scrolled-past-hero_&]:opacity-0 underline-offset-[0.2em] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
           to="/#projects"
           aria-label="Go to Featured Projects"
         >

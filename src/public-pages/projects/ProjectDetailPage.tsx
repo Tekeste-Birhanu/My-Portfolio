@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { getPublicProjectBySlug } from "../../lib/public-content.ts";
 import type { PublicProjectDetail } from "../../types/content.ts";
+import { formatTechnologyLabel } from "../display-labels.ts";
 import {
   BackToProjectsLink,
   LoadingPage,
@@ -119,7 +120,7 @@ export default function ProjectDetailPage() {
                   className="inline-flex min-h-[28px] max-w-full items-center rounded-[4px] border border-border bg-surface px-[0.55rem] py-[0.15rem] font-mono text-sm leading-[1.35] [overflow-wrap:anywhere]"
                   key={item}
                 >
-                  {item}
+                  {formatTechnologyLabel(item)}
                 </li>
               ))}
             </ul>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { PublicProjectCard } from "../../types/content.ts";
+import { formatTechnologyLabel } from "../display-labels.ts";
 import { Reveal } from "../home/Reveal.tsx";
 import { SectionLoadError } from "../home/SectionLoadError.tsx";
 import { PublicProjectsSkeleton } from "../../shared/components/Skeletons.tsx";
@@ -107,7 +108,7 @@ function ProjectEntry({
                 className="inline-flex min-h-[28px] items-center rounded-[4px] border border-[color-mix(in_srgb,var(--color-accent)_38%,var(--color-border))] bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] px-[0.55rem] py-[0.15rem] font-mono text-[0.8rem] leading-[1.35] font-semibold text-accent"
                 key={technology}
               >
-                {technology}
+                {formatTechnologyLabel(technology)}
               </li>
             ))}
           </ul>

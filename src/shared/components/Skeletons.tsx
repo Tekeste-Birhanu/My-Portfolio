@@ -188,56 +188,48 @@ export function PublicProjectsSkeleton() {
 
 export function PublicAboutSkeleton() {
   return (
-    <LoadingStatus label="Loading About Me" className="grid w-full gap-8">
-      <div
-        className="grid grid-cols-1 items-start gap-4 min-[640px]:grid-cols-[minmax(0,1fr)_minmax(12rem,18rem)] min-[640px]:gap-3"
-        aria-hidden="true"
-      >
-        <div className="grid content-start gap-3">
-          <Bar width="8rem" height="1.6rem" />
-          <Bar width="91%" />
-          <Bar width="82%" />
-          <Bar width="63%" />
-          <div className="mt-2 grid gap-2">
-            <Bar width="52%" height="0.9rem" />
-            <Bar width="58%" height="0.9rem" />
-            <Bar width="48%" height="0.9rem" />
+    <LoadingStatus label="Loading About Me" className="w-full">
+      <div className="grid gap-8 min-[900px]:grid-cols-2 min-[900px]:gap-10" aria-hidden="true">
+        <div className="grid content-start gap-8">
+          <section className="grid content-start gap-3">
+            <Bar width="8rem" height="2rem" />
+            <Bar width="91%" height="1.5rem" />
+            <Bar width="82%" height="1.5rem" />
+            <Bar width="63%" height="1.5rem" />
+          </section>
+          <section className="grid content-start gap-5">
+            <Bar width="6rem" height="1.6rem" />
+            <div className="grid gap-y-3">
+              {[0, 1, 2, 3, 4, 5].map((item) => (
+                <div className="flex items-center gap-3" key={item}>
+                  <Bar width={`${5 + (item % 2)}rem`} height="1rem" />
+                  <div className="flex flex-wrap gap-2">
+                    <Bar className="rounded-md" width="4.5rem" height="1.75rem" />
+                    <Bar className="rounded-md" width="5rem" height="1.75rem" />
+                    {item % 2 === 0 && <Bar className="rounded-md" width="4rem" height="1.75rem" />}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+        <section className="grid content-start gap-5">
+          <Bar width="9rem" height="1.6rem" />
+          <div className="relative ms-[0.4rem] grid gap-9 border-s border-accent/40 ps-6">
+            {[0, 1, 2].map((item) => (
+              <div className="relative grid content-start gap-2 before:absolute before:-start-[1.95rem] before:top-[0.25rem] before:size-3 before:rounded-full before:border-2 before:border-accent before:bg-bg before:content-['']" key={item}>
+                <Bar width="42%" height="1rem" />
+                <Bar width="52%" height="1.2rem" />
+                <Bar width="34%" height="0.9rem" />
+                <div className="mt-1 grid gap-2">
+                  <Bar width="96%" height="1.5rem" />
+                  <Bar width="78%" height="1.5rem" />
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
-        <Bar
-          className="aspect-square w-full max-w-[18rem] justify-self-center rounded-full border-4 border-accent outline outline-1 outline-border outline-offset-4 min-[640px]:justify-self-end"
-          width="18rem"
-          height="auto"
-        />
+        </section>
       </div>
-      <section className="grid gap-5" aria-hidden="true">
-        <Bar width="6rem" height="1.6rem" />
-        <div className="grid grid-cols-2 gap-6 min-[1024px]:grid-cols-4">
-          {[0, 1, 2, 3].map((item) => (
-            <div className="grid content-start gap-2" key={item}>
-              <Bar width="62%" height="1rem" />
-              <Bar width="48%" height="0.9rem" />
-              <Bar width="73%" height="0.9rem" />
-            </div>
-          ))}
-        </div>
-      </section>
-      <section
-        className="grid gap-5 border-t border-border pt-6"
-        aria-hidden="true"
-      >
-        <Bar width="9rem" height="1.6rem" />
-        <div className="relative ms-[0.4rem] grid gap-6 border-s border-border ps-6">
-          {[0, 1].map((item) => (
-            <div className="grid content-start gap-2" key={item}>
-              <Bar width="42%" height="1rem" />
-              <Bar width="32%" height="0.9rem" />
-              <Bar width="82%" />
-              <Bar width="64%" />
-            </div>
-          ))}
-        </div>
-      </section>
     </LoadingStatus>
   );
 }
@@ -296,36 +288,35 @@ export function AdminProjectsSkeleton() {
 export function AdminProfileSkeleton() {
   return (
     <LoadingStatus label="Loading profile" className="grid max-w-[64rem] gap-5">
-      <section className="grid min-w-0 content-start gap-[0.85rem] rounded-[4px] border border-border bg-surface p-4">
-        <Bar width="28%" height="1.5rem" />
-        <Bar width="16%" height="1rem" />
-        <Bar height="7rem" />
-        <Bar width="9rem" height="2.75rem" />
-      </section>
-      <section className="grid min-w-0 content-start gap-[0.85rem] rounded-[4px] border border-border bg-surface p-4">
-        <Bar width="22%" height="1.5rem" />
-        <div className="grid grid-cols-2 items-start gap-3 max-[800px]:grid-cols-1">
-          {[0, 1].map((item) => (
-            <div
-              className="grid min-w-0 content-start gap-3 rounded-[4px] border border-border p-[0.9rem]"
-              key={item}
-            >
-              <div className="grid grid-cols-2 gap-3 max-[640px]:grid-cols-1">
-                <Bar height="2.75rem" />
-                <Bar height="2.75rem" />
-                <Bar
-                  className="col-span-full max-[640px]:col-auto"
-                  height="5rem"
-                />
+      <div className="grid grid-cols-2 items-stretch gap-5 max-[800px]:grid-cols-1">
+        <section className="grid min-w-0 content-start gap-[0.85rem] rounded-[4px] border border-border bg-surface p-4">
+          <Bar width="28%" height="1.5rem" />
+          <Bar width="16%" height="1rem" />
+          <Bar height="7rem" />
+          <Bar width="9rem" height="2.75rem" />
+        </section>
+        <section className="grid min-w-0 content-start gap-[0.85rem] rounded-[4px] border border-border bg-surface p-4">
+          <Bar width="22%" height="1.5rem" />
+          <div className="grid grid-cols-2 items-start gap-3 max-[800px]:grid-cols-1">
+            {[0, 1].map((item) => (
+              <div
+                className="grid min-w-0 content-start gap-3 rounded-[4px] border border-border p-[0.9rem]"
+                key={item}
+              >
+                <div className="grid grid-cols-2 gap-3 max-[640px]:grid-cols-1">
+                  <Bar height="2.75rem" />
+                  <Bar height="2.75rem" />
+                  <Bar className="col-span-full max-[640px]:col-auto" height="5rem" />
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Bar width="5rem" height="2.75rem" />
+                  <Bar width="5rem" height="2.75rem" />
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <Bar width="5rem" height="2.75rem" />
-                <Bar width="5rem" height="2.75rem" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </div>
       <section className="grid min-w-0 content-start gap-[0.85rem] rounded-[4px] border border-border bg-surface p-4">
         <Bar width="18%" height="1.5rem" />
         <ol

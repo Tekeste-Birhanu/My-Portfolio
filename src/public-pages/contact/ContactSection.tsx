@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { useToast } from "../../shared/components/Toast.tsx";
 import { ContactMethodIcon } from "../../shared/components/ContactMethodIcon.tsx";
 import type { PublicContactMethod } from "../../types/content.ts";
+import { formatContactMethodLabel } from "../display-labels.ts";
 import { SectionLoadError } from "../home/SectionLoadError.tsx";
 import { Reveal } from "../home/Reveal.tsx";
 import { PublicContactSkeleton } from "../../shared/components/Skeletons.tsx";
@@ -108,7 +109,9 @@ export function ContactSection({
                 <span className="col-start-1 row-span-2 mt-[0.15rem] inline-grid h-[2.75rem] w-[2.75rem] place-items-center rounded-full border border-[color-mix(in_srgb,var(--color-accent)_28%,var(--color-border))] bg-[color-mix(in_srgb,var(--color-accent)_7%,var(--color-surface))] text-accent">
                   <ContactMethodIcon icon={method.icon} />
                 </span>
-                <span className="font-semibold">{method.label}</span>
+                <span className="font-semibold">
+                  {formatContactMethodLabel(method.label)}
+                </span>
                 <a
                   className="col-start-2 inline-flex min-h-11 min-w-0 items-center [overflow-wrap:anywhere] text-accent underline-offset-[0.2em] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
                   href={method.href}
