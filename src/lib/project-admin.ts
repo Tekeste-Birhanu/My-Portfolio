@@ -5,7 +5,6 @@ import type { Tables } from '../types/database.types.ts';
 export type ProjectFormValues = {
   name: string;
   short_description: string;
-  status: string;
   repository_url: string;
   live_demo_url: string;
   key_features: string;
@@ -24,7 +23,6 @@ type ProjectRpcResult = {
 export const PROJECT_FIELDS = [
   ['name', 'Project name', true],
   ['short_description', 'Description', true],
-  ['status', 'Status'],
   ['repository_url', 'Repository URL'],
   ['live_demo_url', 'Live demo URL'],
   ['key_features', 'Key features'],
@@ -33,7 +31,6 @@ export const PROJECT_FIELDS = [
 export const EMPTY_PROJECT: ProjectFormValues = {
   name: '',
   short_description: '',
-  status: '',
   repository_url: '',
   live_demo_url: '',
   key_features: '',
@@ -43,7 +40,6 @@ export function validateProject(values: ProjectFormValues): ProjectFormError {
   const errors: ProjectFormError = {};
   if (!values.name.trim()) errors.name = 'Enter a project name.';
   if (!values.short_description.trim()) errors.short_description = 'Enter a description.';
-  if (!['planning', 'in_progress', 'completed'].includes(values.status)) errors.status = 'Choose a project status.';
   for (const key of ['repository_url', 'live_demo_url'] as const) {
     const value = values[key].trim();
     if (!value) continue;
@@ -61,7 +57,7 @@ export async function getProjectEditorData(projectId: string | null) {
   if (!supabase) throw new Error('Supabase is not configured.');
   const [projectResult, technologyResult, selectedResult] = await Promise.all([
     projectId
-      ? supabase.from('projects').select('name, short_description, status, repository_url, live_demo_url, key_features').eq('id', projectId).maybeSingle()
+      ? supabase.from('projects').select('name, short_description, repository_url, live_demo_url, key_features').eq('id', projectId).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
     supabase.from('technologies').select('id, name').order('name', { ascending: true }),
     projectId
@@ -78,7 +74,6 @@ export async function getProjectEditorData(projectId: string | null) {
     ? {
         name: projectResult.data.name,
         short_description: projectResult.data.short_description,
-        status: projectResult.data.status,
         repository_url: projectResult.data.repository_url ?? '',
         live_demo_url: projectResult.data.live_demo_url ?? '',
         key_features: projectResult.data.key_features ?? '',

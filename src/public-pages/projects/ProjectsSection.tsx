@@ -68,12 +68,6 @@ function ProjectEntry({
   project: PublicProjectCard;
   revealDelay: number;
 }) {
-  const status =
-    project.status === "planning"
-      ? "Planning"
-      : project.status === "in_progress"
-        ? "In progress"
-        : "Completed";
   return (
     <Reveal
       as="article"
@@ -93,9 +87,6 @@ function ProjectEntry({
           <h3 className="m-0 min-w-0 font-mono text-xl font-bold leading-[1.35] text-text [overflow-wrap:anywhere]">
             {project.name}
           </h3>
-          <span className="inline-flex min-h-[28px] items-center rounded-[4px] border border-border px-[0.55rem] py-[0.15rem] font-mono text-[0.9rem] leading-[1.35] text-muted whitespace-nowrap">
-            {status}
-          </span>
         </div>
         <p className="mt-0 mb-4 line-clamp-2">{project.shortDescription}</p>
         {project.technologies.length > 0 && (

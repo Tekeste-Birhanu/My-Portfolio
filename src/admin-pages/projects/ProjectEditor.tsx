@@ -690,13 +690,13 @@ export function AdminProjectEditor({ isNew = false }: { isNew?: boolean }) {
                     ),
                   )}
                   {renderProjectField(
-                    PROJECT_FIELDS.find(([name]) => name === "status"),
-                  )}
-                  {renderProjectField(
                     PROJECT_FIELDS.find(([name]) => name === "live_demo_url"),
                   )}
                   {renderProjectField(
                     PROJECT_FIELDS.find(([name]) => name === "repository_url"),
+                  )}
+                  {renderProjectField(
+                    PROJECT_FIELDS.find(([name]) => name === "key_features"),
                   )}
                 </div>
                 <TechnologySelection
@@ -712,9 +712,6 @@ export function AdminProjectEditor({ isNew = false }: { isNew?: boolean }) {
                   onAdd={() => addTechnology()}
                 />
               </div>
-              {renderProjectField(
-                PROJECT_FIELDS.find(([name]) => name === "key_features"),
-              )}
             </div>
             <ProjectMediaManager
               projectId={

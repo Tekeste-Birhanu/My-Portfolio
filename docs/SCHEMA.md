@@ -8,7 +8,7 @@ Supabase Postgres is the source of truth. The generated TypeScript database mode
 - `profile_content`: single row containing the About introduction and profile photo/CV storage paths.
 - `experience_entries`, `education_entries`: ordered profile records.
 - `skill_categories` and `skills`: ordered categories and their ordered skills. Deleting a category cascades to its skills.
-- `projects`: project copy, status, featured flag, links, and detail text.
+- `projects`: project copy, featured flag, links, and detail text.
 - `project_slugs`: project URL slugs; a project has at most one current slug. Slugs are unique and lowercase URL-safe strings.
 - `technologies` and `project_technologies`: reusable technology names and ordered many-to-many project assignments.
 - `project_media`: ordered project images/GIFs, with at most one main image per project. Deleting a project cascades to its media records.

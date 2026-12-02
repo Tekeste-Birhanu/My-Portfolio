@@ -19,14 +19,14 @@ import { isSupabaseConfigured, supabase } from "./supabase.ts";
 import { writePublicContentCache } from "./public-content-cache.ts";
 
 const PROJECT_DETAIL_FIELDS = `
-  id, name, short_description, key_features, status, repository_url, live_demo_url,
+  id, name, short_description, key_features, repository_url, live_demo_url,
   sort_order, project_slugs(slug, is_current),
   project_technologies(sort_order, technologies(name)),
   project_media(id, storage_path, media_type, alt_text, sort_order, is_main)
 `;
 
 const PROJECT_LIST_FIELDS = `
-  id, name, short_description, status, repository_url, live_demo_url,
+  id, name, short_description, repository_url, live_demo_url,
   project_slugs(slug, is_current),
   project_technologies(sort_order, technologies(name)),
   project_media(storage_path, alt_text)
@@ -38,12 +38,12 @@ type TechnologyLink = Pick<ProjectTechnologyRow, "sort_order"> & {
 };
 type CardMedia = Pick<ProjectMediaRow, "storage_path" | "alt_text">;
 type DetailMedia = Pick<ProjectMediaRow, "id" | "storage_path" | "media_type" | "alt_text" | "sort_order" | "is_main">;
-type ProjectCardQueryRow = Pick<ProjectRow, "id" | "name" | "short_description" | "status" | "repository_url" | "live_demo_url"> & {
+type ProjectCardQueryRow = Pick<ProjectRow, "id" | "name" | "short_description" | "repository_url" | "live_demo_url"> & {
   project_slugs: ProjectSlugLink[] | null;
   project_technologies: TechnologyLink[] | null;
   project_media: CardMedia[] | null;
 };
-type ProjectDetailQueryRow = Pick<ProjectRow, "id" | "name" | "short_description" | "key_features" | "status" | "repository_url" | "live_demo_url"> & {
+type ProjectDetailQueryRow = Pick<ProjectRow, "id" | "name" | "short_description" | "key_features" | "repository_url" | "live_demo_url"> & {
   project_slugs: ProjectSlugLink[] | null;
   project_technologies: TechnologyLink[] | null;
   project_media: DetailMedia[] | null;
@@ -112,7 +112,6 @@ function mapProjectDetails(row: ProjectDetailQueryRow): PublicProjectDetail {
     slug: currentSlug,
     shortDescription: row.short_description,
     keyFeatures: row.key_features,
-    status: row.status,
     repositoryUrl: safeHttpUrl(row.repository_url),
     liveDemoUrl: safeHttpUrl(row.live_demo_url),
     technologies: technologyLinks.flatMap((item) => item.technologies ? [item.technologies.name] : []),
@@ -129,7 +128,6 @@ function mapProjectCard(row: ProjectCardQueryRow): PublicProjectCard {
     name: row.name,
     slug: currentSlug,
     shortDescription: row.short_description,
-    status: row.status,
     repositoryUrl: safeHttpUrl(row.repository_url),
     liveDemoUrl: safeHttpUrl(row.live_demo_url),
     technologies: sortByOrder(row.project_technologies).flatMap((item) => item.technologies ? [item.technologies.name] : []),

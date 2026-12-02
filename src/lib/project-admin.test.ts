@@ -15,7 +15,7 @@ describe('getProjectEditorData', () => {
 
   it('loads reusable technologies and the project-specific selected IDs', async () => {
     const results = {
-      projects: { data: { name: 'Portfolio', short_description: 'A site', status: 'completed' }, error: null },
+      projects: { data: { name: 'Portfolio', short_description: 'A site' }, error: null },
       technologies: {
         data: [
           { id: 'react-id', name: 'React' },

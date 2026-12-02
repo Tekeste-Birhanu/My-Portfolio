@@ -47,60 +47,51 @@ export default function ProjectDetailPage() {
     <PageLayout
       title={project.name}
       titleAside={
-        <>
-          <span className="inline-flex min-h-[28px] shrink-0 items-center rounded-[4px] border border-border px-[0.55rem] py-[0.15rem] font-mono text-[0.9rem] leading-[1.35] text-muted whitespace-nowrap">
-            {project.status === "planning"
-              ? "Planning"
-              : project.status === "in_progress"
-                ? "In progress"
-                : "Completed"}
-          </span>
-          {(project.liveDemoUrl || project.repositoryUrl) && (
-            <div className="flex w-full flex-wrap items-center gap-3 min-[640px]:w-auto">
-              {project.liveDemoUrl && (
-                <a
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm no-underline bg-accent text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:min-h-[44px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
-                  href={project.liveDemoUrl}
-                  target="_blank"
-                  rel="noreferrer"
+        (project.liveDemoUrl || project.repositoryUrl) && (
+          <div className="flex w-full flex-wrap items-center gap-3 min-[640px]:w-auto">
+            {project.liveDemoUrl && (
+              <a
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm no-underline bg-accent text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:min-h-[44px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
+                href={project.liveDemoUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Live demo
+                <svg
+                  viewBox="0 0 20 20"
+                  className="size-4"
+                  aria-hidden="true"
+                  focusable="false"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  Live demo
-                  <svg
-                    viewBox="0 0 20 20"
-                    className="size-4"
-                    aria-hidden="true"
-                    focusable="false"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M11 3h6v6M17 3l-8 8M15 11v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
-                  </svg>
-                </a>
-              )}
-              {project.repositoryUrl && (
-                <a
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm text-accent no-underline bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:min-h-[44px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
-                  href={project.repositoryUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                  <path d="M11 3h6v6M17 3l-8 8M15 11v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+                </svg>
+              </a>
+            )}
+            {project.repositoryUrl && (
+              <a
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm text-accent no-underline bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:min-h-[44px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
+                href={project.repositoryUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-4 fill-current"
+                  aria-hidden="true"
+                  focusable="false"
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="size-4 fill-current"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.63 1.23 3.28.94.1-.73.4-1.23.71-1.51-2.5-.29-5.12-1.26-5.12-5.59 0-1.24.44-2.24 1.17-3.03-.12-.29-.51-1.44.11-2.99 0 0 .95-.31 3.09 1.16a10.7 10.7 0 0 1 5.62 0c2.14-1.47 3.08-1.16 3.08-1.16.62 1.55.23 2.7.12 2.99.72.79 1.16 1.79 1.16 3.03 0 4.34-2.63 5.29-5.15 5.57.4.36.76 1.04.76 2.1v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z" />
-                  </svg>
-                  Source code
-                </a>
-              )}
-            </div>
-          )}
-        </>
+                  <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.63 1.23 3.28.94.1-.73.4-1.23.71-1.51-2.5-.29-5.12-1.26-5.12-5.59 0-1.24.44-2.24 1.17-3.03-.12-.29-.51-1.44.11-2.99 0 0 .95-.31 3.09 1.16a10.7 10.7 0 0 1 5.62 0c2.14-1.47 3.08-1.16 3.08-1.16.62 1.55.23 2.7.12 2.99.72.79 1.16 1.79 1.16 3.03 0 4.34-2.63 5.29-5.15 5.57.4.36.76 1.04.76 2.1v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z" />
+                </svg>
+                Source code
+              </a>
+            )}
+          </div>
+        )
       }
       backToProjects
       panel

@@ -381,7 +381,6 @@ export type Database = {
           repository_url: string | null
           short_description: string
           sort_order: number
-          status: string
           technical_details: string | null
           updated_at: string
           what_i_learned: string | null
@@ -397,7 +396,6 @@ export type Database = {
           repository_url?: string | null
           short_description: string
           sort_order?: number
-          status: string
           technical_details?: string | null
           updated_at?: string
           what_i_learned?: string | null
@@ -413,7 +411,6 @@ export type Database = {
           repository_url?: string | null
           short_description?: string
           sort_order?: number
-          status?: string
           technical_details?: string | null
           updated_at?: string
           what_i_learned?: string | null

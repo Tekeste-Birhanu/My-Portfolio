@@ -1,4 +1,3 @@
-import { CustomSelect } from "../shared/CustomSelect.tsx";
 import type { ProjectFormValues } from "../../lib/project-admin.ts";
 import type { ProjectField } from "./project-types.ts";
 
@@ -14,7 +13,6 @@ export function ProjectFormField({
   updateField: (name: string, value: string) => void;
 }) {
   const [name, label, required] = field;
-  const isStatus = name === "status";
   const isUrl = name === "repository_url" || name === "live_demo_url";
   const isMultiline = ["short_description", "key_features"].includes(name);
   const hintId = name === "key_features" ? `${name}-hint` : undefined;
@@ -32,23 +30,7 @@ export function ProjectFormField({
         {label}
         {required && <span aria-hidden="true"> *</span>}
       </label>
-      {isStatus ? (
-        <CustomSelect
-          id={name}
-          accessibleLabel={label}
-          value={values[name]}
-          options={[
-            { value: "", label: "Choose status" },
-            { value: "planning", label: "Planning" },
-            { value: "in_progress", label: "In progress" },
-            { value: "completed", label: "Completed" },
-          ]}
-          onChange={(value) => updateField(name, value)}
-          required
-          invalid={Boolean(fieldErrors[name])}
-          describedBy={fieldErrors[name] ? `${name}-error` : undefined}
-        />
-      ) : isMultiline ? (
+      {isMultiline ? (
         <textarea
           className="w-full min-h-24 resize-y rounded-[4px] border border-control-border bg-surface px-[0.7rem] py-[0.6rem] text-text [font:inherit] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
           id={name}

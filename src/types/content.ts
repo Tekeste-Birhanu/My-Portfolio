@@ -20,7 +20,6 @@ export interface PublicProjectCard {
   name: ProjectRow["name"];
   slug: ProjectSlugRow["slug"] | undefined;
   shortDescription: ProjectRow["short_description"];
-  status: ProjectRow["status"];
   repositoryUrl: ProjectRow["repository_url"];
   liveDemoUrl: ProjectRow["live_demo_url"];
   technologies: TechnologyRow["name"][];

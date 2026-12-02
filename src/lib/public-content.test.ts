@@ -27,7 +27,6 @@ describe('getPublicProjectBySlug', () => {
       id: 'project-1',
       name: 'Portfolio',
       short_description: 'A portfolio site',
-      status: 'completed',
       repository_url: 'https://github.com/example/portfolio',
       live_demo_url: null,
       project_slugs: [
@@ -96,7 +95,6 @@ describe('getPublicProjects', () => {
           id: 'project-1',
           name: 'Portfolio',
           short_description: 'A portfolio site',
-          status: 'completed',
           sort_order: 1,
           project_slugs: [{ slug: 'portfolio', is_current: true }],
           project_technologies: [{ sort_order: 1, technologies: { name: 'React' } }],
