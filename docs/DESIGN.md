@@ -11,7 +11,7 @@ Dark, restrained portfolio styling. Content and project work stay prominent; the
 - **Shape:** fine borders and small corner radii; use panels sparingly.
 - **Layout:** centered content with responsive spacing. Public navigation adapts to a mobile menu; admin navigation reuses the public mobile navigation pattern.
 - **Home hero:** uses the plain dark page background without a grid or radial glow. The role text uses a green-to-sky-blue gradient and types on entry or when scrolling back into the hero; the owner name is slightly smaller.
-- **Icons and media:** use shared icon components for interface and contact marks; provide useful alternative text for content images.
+- **Icons and media:** use shared icon components for interface and contact marks; provide useful alternative text for content images. New and replaced project media currently use the project name plus image position (for example, “Cloud-Box image 1”); existing media keeps its saved alt text until replaced.
 
 ## Patterns
 

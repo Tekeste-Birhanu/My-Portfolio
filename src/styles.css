@@ -85,6 +85,77 @@
 }
 
 @layer base {
+  .site-root {
+    box-sizing: border-box;
+    min-width: 320px;
+    scroll-padding-top: 1rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-synthesis: none;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .site-root * {
+    box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .site-root::-webkit-scrollbar,
+  .site-root *::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-root button {
+    font: inherit;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-root:has(.hero-scroll-cue) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-root,
+    .site-root *,
+    .site-root *::before,
+    .site-root *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .site-root {
+      --pill-height: calc(
+        3.25rem + 0.9rem + 2px + max(1rem, env(safe-area-inset-bottom)) -
+          env(safe-area-inset-bottom)
+      );
+    }
+  }
+
+  @media (max-width: 639px) {
+    .site-root {
+      --pill-height: calc(
+        3.15rem + 0.9rem + 2px + max(1rem, env(safe-area-inset-bottom)) -
+          env(safe-area-inset-bottom)
+      );
+    }
+  }
   /* Public-only foundations: utilities set widths, but without preflight
      browsers otherwise leave border-style as none. Keep admin unchanged. */
   .public-portfolio,

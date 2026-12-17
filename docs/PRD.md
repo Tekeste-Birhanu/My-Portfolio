@@ -13,6 +13,7 @@ A personal developer portfolio for presenting projects, experience, skills, and 
 
 - Home page with introduction, featured projects, and contact links.
 - Project list and detail pages with descriptions, technologies, and media.
+- Admin project editing supports adding, replacing, removing, reordering, and selecting project media; image changes are applied with the project save flow.
 - Profile with experience, skills, and profile photo.
 - Contact methods and a validated contact form.
 - Admin editors for projects, profile, contact methods, and visitor messages.
@@ -23,6 +24,7 @@ A personal developer portfolio for presenting projects, experience, skills, and 
 - Only the designated, verified administrator can access admin data and write portfolio content.
 - Contact submissions are validated by the Edge Function, stored as visitor messages, and emailed when Brevo is configured.
 - Admin content changes persist in Supabase; destructive actions use the app's confirmation dialog.
+- New and replaced project media receive alternative text based on the project name and their position (for example, “Cloud-Box image 1”); existing saved media keeps its current text unless replaced.
 - Pages work on mobile and desktop and support keyboard navigation and reduced motion.
 
 ## Constraints

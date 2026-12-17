@@ -714,6 +714,7 @@ export function AdminProjectEditor({ isNew = false }: { isNew?: boolean }) {
               </div>
             </div>
             <ProjectMediaManager
+              projectName={values.name}
               projectId={
                 createdProjectId ?? (isNew ? null : (projectId ?? null))
               }

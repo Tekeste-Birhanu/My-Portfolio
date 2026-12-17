@@ -114,21 +114,30 @@ export async function uploadProjectMedia(projectId: string, file: File, altText:
   return data;
 }
 
-export async function replaceProjectMedia(media: ProjectMedia, file: File): Promise<{ cleanupPending: boolean }> {
+export async function replaceProjectMedia(media: ProjectMedia, file: File, altText: string): Promise<{ cleanupPending: boolean; cleanupWarning?: string }> {
   const client = requireSupabase();
   const { path, rule } = await uploadOriginal(media.project_id, file);
-  const { error } = await client.from('project_media').update({
+  const normalizedAlt = altText.trim() || 'Project image';
+  const { data, error } = await client.from('project_media').update({
     storage_path: path,
     media_type: rule.mediaType,
     mime_type: file.type,
     size_bytes: file.size,
-  }).eq('id', media.id);
-  if (error) {
+    alt_text: normalizedAlt,
+  }).eq('id', media.id).select('id').maybeSingle();
+  if (error || !data) {
     const cleanupPending = await removeOrQueueCleanup(media.project_id, path);
-    throw new Error(`Could not save the replacement image. ${cleanupPending ? 'The replacement file is queued for cleanup; the original is unchanged.' : 'The replacement file was removed; the original is unchanged.'} ${error.message}`);
+    throw new Error(`Could not save the replacement image. ${cleanupPending ? 'The replacement file is queued for cleanup; the original is unchanged.' : 'The replacement file was removed; the original is unchanged.'} ${error?.message ?? 'The project media entry was not found or could not be updated.'}`);
   }
-  const cleanupPending = await removeOrQueueCleanup(media.project_id, media.storage_path);
-  return { cleanupPending };
+  try {
+    const cleanupPending = await removeOrQueueCleanup(media.project_id, media.storage_path);
+    return { cleanupPending };
+  } catch (cleanupError) {
+    return {
+      cleanupPending: false,
+      cleanupWarning: cleanupError instanceof Error ? cleanupError.message : 'The old image could not be cleaned up.',
+    };
+  }
 }
 
 export async function saveProjectMediaAltText(mediaId: string, altText: string): Promise<void> {
@@ -152,15 +161,27 @@ export async function reorderProjectMedia(projectId: string, mediaIds: string[])
   if (mediaIds[0]) await setProjectMediaMain(mediaIds[0]);
 }
 
-export async function removeProjectMedia(media: ProjectMedia): Promise<void> {
+export async function removeProjectMedia(media: ProjectMedia): Promise<{ cleanupPending: boolean; cleanupWarning?: string }> {
   const client = requireSupabase();
-  const { error: storageError } = await client.storage.from('project-media').remove([media.storage_path]);
-  if (storageError) throw new Error(`The image file could not be removed. The media entry is unchanged so you can retry. ${storageError.message}`);
-  const { error } = await client.from('project_media').delete().eq('id', media.id);
-  if (error) throw new Error(`The file was removed, but its media entry could not be deleted. Retry removal to finish. ${error.message}`);
-  const { data: remaining, error: orderError } = await client.from('project_media').select('id').eq('project_id', media.project_id).order('sort_order', { ascending: true });
-  if (orderError) throw new Error(`The image was removed, but the remaining image order could not be refreshed. ${orderError.message}`);
-  if (remaining?.length) await reorderProjectMedia(media.project_id, remaining.map((item) => item.id));
+  const { data: deleted, error } = await client.from('project_media').delete().eq('id', media.id).select('id').maybeSingle();
+  if (error) throw new Error(`The image could not be removed from the project database. The stored file is unchanged. ${error.message}`);
+  if (!deleted) throw new Error('The image was not removed from the project database. It may already be deleted or the administrator session may have expired.');
+  let cleanupPending = false;
+  let cleanupWarning: string | undefined;
+  try {
+    cleanupPending = await removeOrQueueCleanup(media.project_id, media.storage_path);
+  } catch (cleanupError) {
+    cleanupWarning = cleanupError instanceof Error ? cleanupError.message : 'The removed image file could not be cleaned up.';
+  }
+  try {
+    const { data: remaining, error: orderError } = await client.from('project_media').select('id').eq('project_id', media.project_id).order('sort_order', { ascending: true });
+    if (orderError) throw orderError;
+    if (remaining?.length) await reorderProjectMedia(media.project_id, remaining.map((item) => item.id));
+  } catch (orderError) {
+    const message = orderError instanceof Error ? orderError.message : 'The image order could not be refreshed.';
+    cleanupWarning = cleanupWarning ? `${cleanupWarning} ${message}` : message;
+  }
+  return { cleanupPending, cleanupWarning };
 }
 
 export async function retryProjectMediaCleanup(cleanup: Pick<ProjectMediaCleanup, 'id' | 'storage_path'>): Promise<void> {

@@ -27,7 +27,7 @@ Unknown public paths and unknown `/admin/...` paths show separate, styled 404 pa
 ## Administrator journeys
 
 1. The administrator signs in with password or Google. The app verifies the account and designated-admin status before showing protected routes. Recovery and email verification flows return to the admin area.
-2. The administrator creates and edits projects, profile entries, skills, categories, contact methods, and profile media. Saved changes update Supabase and refresh relevant data.
+2. The administrator creates and edits projects, profile entries, skills, categories, contact methods, and profile media. Project image additions, replacements, removals, reordering, and cover selection are staged in the editor and applied when the project is saved. New and replaced project media get alt text from the project name and current image position. Saved changes update Supabase and refresh relevant data.
 3. The administrator reads visitor messages, marks them read, or removes them. Destructive actions use an in-app confirmation dialog.
 4. Signing out clears the local admin session and cached admin data. Inactivity also ends the session.
 

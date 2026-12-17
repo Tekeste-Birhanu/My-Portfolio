@@ -25,6 +25,7 @@ Single-page React application built with TypeScript and Vite. Public pages read 
 - Admin pages use Supabase Auth, an admin auth context, React Query, and data-access helpers under `src/lib`.
 - Contact form requests go to the `submit-contact` Edge Function. It bounds and validates the request, limits each forwarded client IP to five submissions per 15-minute window, stores accepted messages with the service role, then attempts email notification and records its status. The rate-limit counter lives in the private `private` schema and is pruned after 24 hours. Missing client IP data or a failed rate-limit check causes the function to fail closed; this IP limit reduces simple spam but does not stop distributed abuse.
 - Project and profile images are stored in public Supabase Storage buckets. Admin uploads and mutations are restricted by RLS and storage policies.
+- Project media uploads use unique storage paths and save metadata in `project_media`. The admin editor stages image changes until Save project; duplicate detection compares file content against saved media and pending drafts. Removing media deletes its database row before attempting Storage cleanup, so removed content no longer appears publicly even if file cleanup must be retried. Failed Storage cleanup is recorded in `project_media_cleanup` for the admin to retry.
 
 ## Security and configuration
 

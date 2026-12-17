@@ -19,6 +19,7 @@ import { MediaOrderList } from "./MediaOrderList.tsx";
 
 type ProjectMediaManagerProps = {
   projectId: string | null;
+  projectName: string;
   onRegisterPendingSave?: (
     save: ((id: string) => Promise<boolean>) | null,
   ) => void;
@@ -30,6 +31,9 @@ type DraftMedia = {
   previewUrl: string;
   digest: string;
 };
+type DuplicateMatch =
+  | { kind: "draft"; label: string }
+  | { kind: "saved"; label: string };
 
 async function fileDigest(file: Blob): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
@@ -38,8 +42,14 @@ async function fileDigest(file: Blob): Promise<string> {
   ).join("");
 }
 
+function imageAltText(projectName: string, position: number) {
+  const name = projectName.trim() || "Project";
+  return `${name} image ${position}`;
+}
+
 export function ProjectMediaManager({
   projectId,
+  projectName,
   onRegisterPendingSave,
 }: ProjectMediaManagerProps) {
   const toast = useToast();
@@ -69,6 +79,7 @@ export function ProjectMediaManager({
   const uploadingRef = useRef(false);
   const mediaDigestCache = useRef(new Map<string, Promise<string>>());
   const draftPreviewUrls = useRef(new Set<string>());
+  const removedMediaIdsRef = useRef(new Set<string>());
 
   useEffect(() => {
     if (mediaQuery.data) setError("");
@@ -179,12 +190,19 @@ export function ProjectMediaManager({
     void digest.catch(() => mediaDigestCache.current.delete(item.storage_path));
     return digest;
   };
+  const refreshMediaForDuplicateCheck = async () => {
+    if (!projectId) return media;
+    const data = await getProjectMediaData(projectId);
+    queryClient.setQueryData(adminQueryKeys.projectMedia(projectId), data);
+    return data.media;
+  };
   const isDuplicateFile = async (
     file: File,
     digest: string,
     extraDrafts: DraftMedia[] = [],
     replacingMediaId?: string,
-  ) => {
+    existingMedia: (typeof media) = media,
+  ): Promise<DuplicateMatch | null> => {
     const staged = [
       ...draftFiles,
       ...Object.entries(replacementFiles)
@@ -192,19 +210,23 @@ export function ProjectMediaManager({
         .map(([, draft]) => draft),
       ...extraDrafts,
     ];
-    if (staged.some((draft) => draft.file.size === file.size && draft.digest === digest))
-      return true;
-    for (const item of media) {
+    const stagedMatch = staged.find(
+      (draft) => draft.file.size === file.size && draft.digest === digest,
+    );
+    if (stagedMatch) return { kind: "draft", label: stagedMatch.file.name };
+    for (const item of existingMedia) {
       if (
         removedMediaIds.has(item.id) ||
+        removedMediaIdsRef.current.has(item.id) ||
         replacementFiles[item.id] ||
         item.id === replacingMediaId ||
         Number(item.size_bytes) !== file.size
       )
         continue;
-      if ((await getMediaDigest(item)) === digest) return true;
+      if ((await getMediaDigest(item)) === digest)
+        return { kind: "saved", label: item.alt_text || "Project image" };
     }
-    return false;
+    return null;
   };
 
   const handleAddFiles = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -215,6 +237,7 @@ export function ProjectMediaManager({
     setError("");
     const accepted: DraftMedia[] = [];
     try {
+      const latestMedia = await refreshMediaForDuplicateCheck();
       for (const file of selectedFiles) {
         const validationError = validateProjectMediaFile(file);
         if (validationError) {
@@ -223,8 +246,20 @@ export function ProjectMediaManager({
           continue;
         }
         const digest = await fileDigest(file);
-        if (await isDuplicateFile(file, digest, accepted)) {
-          toast("error", "This file is already uploaded.");
+        const duplicate = await isDuplicateFile(
+          file,
+          digest,
+          accepted,
+          undefined,
+          latestMedia,
+        );
+        if (duplicate) {
+          toast(
+            "error",
+            duplicate.kind === "draft"
+              ? `This file is already in pending image changes (${duplicate.label}).`
+              : `An identical image is still saved in this project (${duplicate.label}).`,
+          );
           continue;
         }
         accepted.push(createDraft(file, digest));
@@ -264,9 +299,22 @@ export function ProjectMediaManager({
     setBusy(true);
     setError("");
     try {
+      const latestMedia = await refreshMediaForDuplicateCheck();
       const digest = await fileDigest(file);
-      if (await isDuplicateFile(file, digest, [], item.id)) {
-        toast("error", "This file is already uploaded.");
+      const duplicate = await isDuplicateFile(
+        file,
+        digest,
+        [],
+        item.id,
+        latestMedia,
+      );
+      if (duplicate) {
+        toast(
+          "error",
+          duplicate.kind === "draft"
+            ? `This file is already in pending image changes (${duplicate.label}).`
+            : `An identical image is still saved in this project (${duplicate.label}).`,
+        );
         return;
       }
       const draft = createDraft(file, digest);
@@ -393,6 +441,7 @@ export function ProjectMediaManager({
       delete next[item.id];
       return next;
     });
+    removedMediaIdsRef.current.add(item.id);
     setRemovedMediaIds((current) => new Set(current).add(item.id));
     toast("success", "Image marked for removal. Save the project to apply it.");
   };
@@ -420,6 +469,7 @@ export function ProjectMediaManager({
         next.delete(item.id);
         return next;
       });
+      removedMediaIdsRef.current.delete(item.id);
       toast("success", "Image restored to the project draft.");
     } catch (restoreError) {
       toast(
@@ -495,8 +545,12 @@ export function ProjectMediaManager({
       for (const id of removedIds) {
         const item = media.find((current) => current.id === id);
         if (!item) continue;
-        await removeProjectMedia(item);
         committed = true;
+        const result = await removeProjectMedia(item);
+        if (result.cleanupPending)
+          warnings.push("A removed image file is waiting for storage cleanup.");
+        if (result.cleanupWarning) warnings.push(result.cleanupWarning);
+        removedMediaIdsRef.current.delete(id);
         mediaDigestCache.current.delete(item.storage_path);
         workingOrder = workingOrder.filter((token) => token !== id);
         setMediaOrder(workingOrder);
@@ -514,7 +568,11 @@ export function ProjectMediaManager({
         if (removedIds.includes(id)) continue;
         const item = media.find((current) => current.id === id);
         if (!item) continue;
-        const result = await replaceProjectMedia(item, replacement.file);
+        const result = await replaceProjectMedia(
+          item,
+          replacement.file,
+          imageAltText(projectName, Math.max(1, workingOrder.indexOf(id) + 1)),
+        );
         committed = true;
         mediaDigestCache.current.delete(item.storage_path);
         releaseDraft(replacement);
@@ -526,6 +584,7 @@ export function ProjectMediaManager({
         });
         if (result.cleanupPending)
           warnings.push("An old image is waiting for storage cleanup.");
+        if (result.cleanupWarning) warnings.push(result.cleanupWarning);
         invalidatePublicPortfolioCache();
         await refreshTargetMedia(targetProjectId);
         setMediaOrder(workingOrder);
@@ -533,15 +592,13 @@ export function ProjectMediaManager({
 
       for (const draft of additions) {
         if (!workingOrder.includes(draft.token)) continue;
-        const altText =
-          draft.file.name
-            .replace(/\.[^.]+$/, "")
-            .replace(/[_-]+/g, " ")
-            .trim() || "Project image";
         const uploaded = await uploadProjectMedia(
           targetProjectId,
           draft.file,
-          altText,
+          imageAltText(
+            projectName,
+            Math.max(1, workingOrder.indexOf(draft.token) + 1),
+          ),
         );
         committed = true;
         workingOrder = workingOrder.map((token) =>
@@ -667,11 +724,11 @@ export function ProjectMediaManager({
       )}
       {cleanups.length > 0 && (
         <section
-          className="admin-media-cleanup grid gap-2 p-[0.9rem] border border-border rounded-[4px] [&>h3]:m-0 [&>h3]:font-mono [&>h3]:text-base [&>h3]:leading-[1.25] [&>p]:m-0 [&>p]:text-muted [&>ul]:grid [&>ul]:gap-2 [&>ul]:m-0 [&>ul]:p-0 [&>ul]:list-none [&_li]:flex [&_li]:flex-wrap [&_li]:items-center [&_li]:justify-between [&_li]:gap-2 [&_code]:[overflow-wrap:anywhere]"
+          className="admin-media-cleanup grid gap-2 p-[0.9rem] border border-border rounded-[4px] [&>h3]:m-0 [&>h3]:font-mono [&>h3]:text-base [&>h3]:leading-tight [&>p]:m-0 [&>p]:text-muted [&>ul]:grid [&>ul]:gap-2 [&>ul]:m-0 [&>ul]:p-0 [&>ul]:list-none [&_li]:flex [&_li]:flex-wrap [&_li]:items-center [&_li]:justify-between [&_li]:gap-2 [&_code]:wrap-anywhere"
           aria-labelledby={`media-cleanup-title-${projectId}`}
         >
           <h3
-            className="font-mono font-medium leading-[1.25] text-text"
+            className="font-mono font-medium leading-tight text-text"
             id={`media-cleanup-title-${projectId}`}
           >
             Storage cleanup needs retry

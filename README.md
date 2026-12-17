@@ -4,7 +4,7 @@ This is my portfolio website. I use it to share the projects I’m building, a l
 
 ## Setup
 
-Requires Node.js 24 and npm 11. In PowerShell:
+Requires Node.js 24.20.0 (24.x) and npm 11. In PowerShell:
 
 ```powershell
 npm.cmd ci
