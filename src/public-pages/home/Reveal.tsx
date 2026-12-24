@@ -83,9 +83,9 @@ export function Reveal({
       ref={(node: HTMLElement | null) => {
         ref.current = node;
       }}
-      className={`scroll-reveal ${className} motion-safe:[html.js-ready_&]:opacity-0 motion-safe:[html.js-ready_&]:translate-y-[30px] motion-safe:[html.js-ready_&]:blur-[6px] motion-safe:[html.js-ready_&.is-revealed]:opacity-100 motion-safe:[html.js-ready_&.is-revealed]:translate-y-0 motion-safe:[html.js-ready_&.is-revealed]:blur-none motion-safe:[html.js-ready_&.is-revealed]:[transition:opacity_700ms_ease-out_var(--reveal-delay,0ms),transform_700ms_ease-out_var(--reveal-delay,0ms),filter_700ms_ease-out_var(--reveal-delay,0ms)]`.trim()}
+      className={`scroll-reveal ${className} motion-safe:[html.js-ready_&]:opacity-0 motion-safe:[html.js-ready_&]:translate-y-3 motion-safe:[html.js-ready_&.is-revealed]:opacity-100 motion-safe:[html.js-ready_&.is-revealed]:translate-y-0 motion-safe:[html.js-ready_&.is-revealed]:[transition:opacity_280ms_ease-out_var(--reveal-delay,0ms),transform_280ms_ease-out_var(--reveal-delay,0ms)]`.trim()}
       style={
-        { "--reveal-delay": `${delay}ms`, ...props.style } as CSSProperties
+        { "--reveal-delay": `${Math.min(120, Math.max(0, delay))}ms`, ...props.style } as CSSProperties
       }
     />
   );

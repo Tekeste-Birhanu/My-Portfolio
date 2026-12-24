@@ -15,6 +15,7 @@ export default function ProjectDetailPage() {
   const [project, setProject] = useState<PublicProjectDetail | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState(false);
+  const [retryAttempt, setRetryAttempt] = useState(0);
 
   useEffect(() => {
     let current = true;
@@ -33,11 +34,17 @@ export default function ProjectDetailPage() {
     return () => {
       current = false;
     };
-  }, [slug]);
+  }, [slug, retryAttempt]);
 
   if (error)
     return (
-      <ServiceUnavailablePage message="The project could not be loaded. Please try again shortly." />
+      <ServiceUnavailablePage
+        message="The project could not be loaded. Please try again."
+        onRetry={() => {
+          setError(false);
+          setRetryAttempt((attempt) => attempt + 1);
+        }}
+      />
     );
   if (notFound) return <NotFoundPage project />;
   if (!project) return <LoadingPage title="Loading project" />;
@@ -51,7 +58,7 @@ export default function ProjectDetailPage() {
           <div className="flex w-full flex-wrap items-center gap-3 min-[640px]:w-auto">
             {project.liveDemoUrl && (
               <a
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm no-underline bg-accent text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:min-h-[44px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm no-underline bg-accent text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -74,7 +81,7 @@ export default function ProjectDetailPage() {
             )}
             {project.repositoryUrl && (
               <a
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm text-accent no-underline bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:min-h-[44px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm text-accent no-underline bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
                 href={project.repositoryUrl}
                 target="_blank"
                 rel="noreferrer"

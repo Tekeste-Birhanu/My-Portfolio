@@ -101,19 +101,32 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    scrollbar-color: var(--color-border) var(--color-bg);
+    scrollbar-width: thin;
   }
 
   .site-root * {
     box-sizing: border-box;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    scrollbar-color: var(--color-border) var(--color-surface);
+    scrollbar-width: thin;
   }
 
   .site-root::-webkit-scrollbar,
   .site-root *::-webkit-scrollbar {
-    display: none;
+    width: 8px;
+    height: 8px;
+  }
+
+  .site-root::-webkit-scrollbar-track,
+  .site-root *::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  .site-root::-webkit-scrollbar-thumb,
+  .site-root *::-webkit-scrollbar-thumb {
+    border: 2px solid var(--color-bg);
+    border-radius: 999px;
+    background: var(--color-control-border);
   }
 
   .site-root button {
@@ -222,6 +235,16 @@
 }
 
 @layer utilities {
+  .about-expansion-control:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .about-expansion-control:active {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
   .admin-workspace :is(button, a, label)[class~="border-accent"]:not(.bg-accent),
   .admin-workspace :is(button, a, label)[class~="border-error"] {
     border-color: var(--color-border);

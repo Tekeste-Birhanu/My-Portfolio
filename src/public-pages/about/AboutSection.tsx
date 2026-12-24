@@ -72,8 +72,7 @@ function JourneyEntry({
     if (!element || expanded || !entry.description) return;
 
     const measureOverflow = () => {
-      const lineHeight = Number.parseFloat(getComputedStyle(element).lineHeight);
-      setCanExpand(element.scrollHeight > lineHeight * 2 + 1);
+      setCanExpand(element.scrollHeight > element.clientHeight + 1);
     };
     measureOverflow();
     const observer = new ResizeObserver(measureOverflow);
@@ -81,29 +80,11 @@ function JourneyEntry({
     return () => observer.disconnect();
   }, [entry.description, expanded]);
 
-  const toggle = () => {
-    if (canExpand) setExpanded((current) => !current);
-  };
+  const toggle = () => setExpanded((current) => !current);
   const descriptionId = `journey-description-${entry.id}`;
 
   return (
-    <article
-      className={`relative min-w-0 rounded-sm before:absolute before:-start-[1.95rem] before:top-[0.25rem] before:size-3 before:rounded-full before:border-2 before:border-accent before:bg-bg before:content-['']${canExpand ? " cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-border focus-visible:outline-offset-4" : ""}`}
-      key={entry.id}
-      role={canExpand ? "button" : undefined}
-      tabIndex={canExpand ? 0 : undefined}
-      aria-expanded={canExpand ? expanded : undefined}
-      aria-controls={canExpand ? descriptionId : undefined}
-      onClick={(event) => {
-        toggle();
-        if (event.detail > 0) event.currentTarget.blur();
-      }}
-      onKeyDown={(event) => {
-        if (!canExpand || (event.key !== "Enter" && event.key !== " ")) return;
-        event.preventDefault();
-        toggle();
-      }}
-    >
+    <article className="relative min-w-0 rounded-sm before:absolute before:-start-[1.95rem] before:top-[0.25rem] before:size-3 before:rounded-full before:border-2 before:border-accent before:bg-bg before:content-['']" key={entry.id}>
       <h4 className="m-0 font-mono font-semibold leading-[1.3] text-text">
         {entry.role}
       </h4>
@@ -126,12 +107,19 @@ function JourneyEntry({
           >
             {entry.description}
           </p>
-          {canExpand && !expanded && (
-            <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 text-accent/80" aria-hidden="true">
-              <svg className="size-4" viewBox="0 0 16 16" fill="none">
+          {canExpand && (
+            <button
+              className="about-expansion-control mt-2 inline-flex min-h-11 appearance-none items-center gap-1 border-0 bg-transparent p-0 font-mono text-sm text-accent underline underline-offset-[0.2em] hover:text-accent-hover active:bg-transparent active:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={descriptionId}
+              onClick={toggle}
+            >
+              {expanded ? "Show less" : "Show more"}
+              <svg className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </span>
+            </button>
           )}
         </div>
       )}

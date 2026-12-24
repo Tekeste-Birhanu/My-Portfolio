@@ -24,12 +24,12 @@ import type {
   TechnologyDeleteConfirmation,
 } from "./project-types.ts";
 import { ProjectMediaManager } from "./ProjectMediaManager.tsx";
+import { TechnologyChip } from "./TechnologyChip.tsx";
 import { AdminEditorSkeleton } from "../../shared/components/Skeletons.tsx";
 import { invalidatePublicPortfolioCache } from "../../lib/public-content-cache.ts";
 import { useConfirm, useToast } from "../../shared/components/Toast.tsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { adminQueryKeys } from "../shared/query-client.ts";
-import { AdminIcon } from "../../shared/components/Icon.tsx";
 import { ProjectFormField } from "./ProjectFormField.tsx";
 import { useProjectDirtyState } from "./useProjectDirtyState.ts";
 import { TechnologySelection } from "./TechnologySelection.tsx";
@@ -525,74 +525,6 @@ export function AdminProjectEditor({ isNew = false }: { isNew?: boolean }) {
     event.preventDefault();
     reorderTechnology(token, technologyOrder[target]);
   };
-  const technologyChip = (
-    token: string,
-    name: string,
-    technology: Technology | null,
-  ) => (
-    <div
-      className={`inline-flex min-h-[44px] touch-none items-center gap-2 rounded-[4px] border ${draggingTechnology?.token === token ? "border-accent opacity-60" : draggingTechnology?.over === token ? "border-accent ring-2 ring-accent/40" : technology ? "border-border" : "border-accent text-accent"} bg-surface pl-[0.65rem] pr-[0.35rem] cursor-grab active:cursor-grabbing`}
-      key={token}
-      role="listitem"
-      data-technology-token={token}
-      onPointerDown={(event) => startTechnologyDrag(event, token)}
-      onPointerMove={(event) => moveTechnologyDrag(event, token)}
-      onPointerUp={(event) => finishTechnologyDrag(event, token)}
-      onPointerCancel={() => setDraggingTechnology(null)}
-      onClick={(event) => {
-        if (technologyDragMoved.current) {
-          event.preventDefault();
-          event.stopPropagation();
-          technologyDragMoved.current = false;
-        }
-      }}
-      onKeyDown={(event) => handleTechnologyKey(event, token)}
-      tabIndex={0}
-      aria-label={`${name}, reorder with arrow keys`}
-    >
-      {technology ? (
-        <label className="inline-flex min-h-[42px] items-center gap-2 cursor-pointer">
-          <input
-            className="h-4 w-4 accent-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-            type="checkbox"
-            checked
-            onChange={() => toggleTechnology(technology.id)}
-          />
-          <span>{name}</span>
-        </label>
-      ) : (
-        <span>{name}</span>
-      )}
-      {technology ? (
-        <button
-          className="group inline-grid h-11 w-11 flex-none place-items-center rounded-[4px] border-0 bg-transparent p-0 text-muted text-xl leading-none cursor-pointer hover:text-error focus-visible:text-error disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-          type="button"
-          aria-label={`Delete technology ${technology.name}`}
-          title={`Delete ${technology.name}`}
-          disabled={deletingTechnologyId !== null}
-          onClick={() => handleDeleteTechnology(technology)}
-        >
-          <AdminIcon name="close" className="size-3 opacity-60 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
-        </button>
-      ) : (
-        <button
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border-0 bg-transparent px-[0.35rem] py-[0.2rem] text-inherit underline cursor-pointer focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-          type="button"
-          onClick={() => {
-            setNewTechnologyNames((current) =>
-              current.filter((item) => item !== name),
-            );
-            setTechnologyOrder((current) =>
-              current.filter((item) => item !== token),
-            );
-          }}
-          aria-label={`Remove ${name}`}
-        >
-          <AdminIcon name="close" />
-        </button>
-      )}
-    </div>
-  );
   return (
     <>
       {draggingTechnology && (
@@ -705,7 +637,39 @@ export function AdminProjectEditor({ isNew = false }: { isNew?: boolean }) {
                   availableTechnologies={availableTechnologies}
                   newTechnologyName={newTechnologyName}
                   deletingTechnologyId={deletingTechnologyId}
-                  renderTechnology={({ token, name, technology }) => technologyChip(token, name, technology)}
+                  renderTechnology={({ token, name, technology }) => (
+                    <TechnologyChip
+                      key={token}
+                      token={token}
+                      name={name}
+                      technology={technology}
+                      dragging={draggingTechnology?.token === token}
+                      dragOver={draggingTechnology?.over === token}
+                      deletingTechnology={deletingTechnologyId !== null}
+                      onPointerDown={startTechnologyDrag}
+                      onPointerMove={moveTechnologyDrag}
+                      onPointerUp={finishTechnologyDrag}
+                      onPointerCancel={() => setDraggingTechnology(null)}
+                      onClick={(event) => {
+                        if (technologyDragMoved.current) {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          technologyDragMoved.current = false;
+                        }
+                      }}
+                      onKeyDown={handleTechnologyKey}
+                      onToggle={toggleTechnology}
+                      onDelete={handleDeleteTechnology}
+                      onRemoveDraft={(draftToken, draftName) => {
+                        setNewTechnologyNames((current) =>
+                          current.filter((item) => item !== draftName),
+                        );
+                        setTechnologyOrder((current) =>
+                          current.filter((item) => item !== draftToken),
+                        );
+                      }}
+                    />
+                  )}
                   onToggle={toggleTechnology}
                   onDelete={handleDeleteTechnology}
                   onNewTechnologyNameChange={setNewTechnologyName}
