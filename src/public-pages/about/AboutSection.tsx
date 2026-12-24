@@ -13,7 +13,7 @@ export function ProfilePortrait({ photoUrl }: { photoUrl: string }) {
   if (!portraitVisible || !portraitUrl) return null;
   return (
     <img
-      className="aspect-square w-full rounded-full border-4 border-accent object-cover outline outline-1 outline-border outline-offset-4"
+      className="home-hero-portrait aspect-square w-full rounded-full border-4 border-accent object-cover outline outline-1 outline-border outline-offset-4"
       src={portraitUrl}
       alt="Portrait of Tekeste Birhanu"
       onError={() => {
@@ -109,15 +109,19 @@ function JourneyEntry({
           </p>
           {canExpand && (
             <button
-              className="about-expansion-control mt-2 inline-flex min-h-11 appearance-none items-center gap-1 border-0 bg-transparent p-0 font-mono text-sm text-accent underline underline-offset-[0.2em] hover:text-accent-hover active:bg-transparent active:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+              className="about-expansion-control mx-auto mt-2 grid size-11 place-items-center border-0 bg-transparent text-accent-hover transition-colors duration-200 hover:text-accent active:bg-transparent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3 motion-reduce:transition-none"
               type="button"
+              aria-label={
+                expanded
+                  ? `Show less of ${entry.role} description`
+                  : `Show more of ${entry.role} description`
+              }
               aria-expanded={expanded}
               aria-controls={descriptionId}
               onClick={toggle}
             >
-              {expanded ? "Show less" : "Show more"}
-              <svg className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="m3.5 6 4.5 4.5L12.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <svg className={`size-5 transition-transform duration-200 motion-reduce:transition-none ${expanded ? "rotate-180" : ""}`} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m4.5 7.5 5.5 5.5 5.5-5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           )}

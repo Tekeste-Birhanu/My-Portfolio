@@ -21,6 +21,7 @@ Dark, restrained portfolio styling. Content and project work stay prominent; the
 - Contact methods display as cards in the admin editor. Their fields are vertically stacked with a centered remove action; the add action is a plus card.
 - Reorderable cards support pointer/touch dragging and keyboard controls where implemented.
 - Motion respects `prefers-reduced-motion`.
+- The first home-page visit uses a branded loading screen with the owner name, a short quote, and a fine accent line. It remains until the public bundle and eager home profile content are loaded or the profile error state is shown; deferred Projects and Contact content do not block it. The hero fades in behind it as the quote and line fade and the name moves once into its hero position. It does not wait for profile imagery; reduced motion removes the name movement and shortens the transition.
 - Error pages use the same dark theme, restrained red error accent, and clear recovery actions as the rest of the site. A short fade and upward entrance is disabled when reduced motion is preferred.
 
 ## Accessibility

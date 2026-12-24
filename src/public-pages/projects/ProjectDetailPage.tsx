@@ -55,10 +55,10 @@ export default function ProjectDetailPage() {
       title={project.name}
       titleAside={
         (project.liveDemoUrl || project.repositoryUrl) && (
-          <div className="flex w-full flex-wrap items-center gap-3 min-[640px]:w-auto">
+          <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
             {project.liveDemoUrl && (
               <a
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm no-underline bg-accent text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-accent px-2 py-1 font-mono text-sm no-underline bg-accent text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3 sm:gap-2 sm:px-4 sm:py-[0.55rem] sm:text-base"
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -81,7 +81,7 @@ export default function ProjectDetailPage() {
             )}
             {project.repositoryUrl && (
               <a
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-accent px-2 py-1 font-mono text-sm text-accent no-underline bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:gap-2 min-[640px]:px-4 min-[640px]:py-[0.55rem] min-[640px]:text-base"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-accent px-2 py-1 font-mono text-sm text-accent no-underline bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3 sm:gap-2 sm:px-4 sm:py-[0.55rem] sm:text-base"
                 href={project.repositoryUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -109,13 +109,13 @@ export default function ProjectDetailPage() {
         </p>
         {project.technologies.length > 0 && (
           <div className="mt-5">
-            <h2 className="mb-[0.65rem] text-accent font-mono font-medium leading-[1.25] mt-0 text-xl">
+            <h2 className="mb-[0.65rem] text-accent font-mono font-medium leading-tight mt-0 text-xl">
               Technologies
             </h2>
             <ul className="mt-0 flex list-none flex-wrap gap-2 p-0">
               {project.technologies.map((item) => (
                 <li
-                  className="inline-flex min-h-[28px] max-w-full items-center rounded-[4px] border border-border bg-surface px-[0.55rem] py-[0.15rem] font-mono text-sm leading-[1.35] [overflow-wrap:anywhere]"
+                  className="inline-flex min-h-7 max-w-full items-center rounded-sm border border-border bg-surface px-[0.55rem] py-[0.15rem] font-mono text-sm leading-[1.35] wrap-anywhere"
                   key={item}
                 >
                   {formatTechnologyLabel(item)}
@@ -128,7 +128,7 @@ export default function ProjectDetailPage() {
       <ProjectGallery project={project} />
       {project.keyFeatures?.trim() && (
         <div className="mt-5">
-          <h2 className="mb-[0.65rem] text-accent font-mono font-medium leading-[1.25] mt-0 text-xl">
+          <h2 className="mb-[0.65rem] text-accent font-mono font-medium leading-tight mt-0 text-xl">
             Key features
           </h2>
           <ul className="my-0 flex list-disc flex-col gap-[0.35rem] pl-6 leading-[1.6]">
@@ -217,8 +217,8 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
       role="group"
       aria-label={`${project.name} screenshots`}
     >
-      <div className="mx-auto grid w-full max-w-[calc(49.75rem_+_7rem)] grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-x-3 gap-y-2">
-        <div className="relative col-span-3 row-start-1 mx-auto flex h-[min(70vh,28rem)] min-h-[10rem] w-full max-w-[49.75rem] items-center justify-center overflow-hidden rounded-[4px] border border-border bg-bg max-[639px]:h-[min(45vh,18rem)] max-[639px]:min-h-[8rem] min-[640px]:col-start-2 min-[640px]:col-span-1">
+      <div className="mx-auto grid w-full max-w-227 grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-x-3 gap-y-2">
+        <div className="relative col-span-3 row-start-1 mx-auto flex h-[min(70vh,28rem)] min-h-40 w-full max-w-199 items-center justify-center overflow-hidden rounded-sm border border-border bg-bg max-sm:h-[min(45vh,18rem)] max-sm:min-h-32 sm:col-start-2 sm:col-span-1">
           <div
             className="flex h-full w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth motion-reduce:scroll-auto"
             ref={sliderRef}
@@ -273,7 +273,7 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
           {images.length > 1 && (
             <>
               <button
-                className="absolute left-3 top-1/2 z-[1] grid size-11 -translate-y-1/2 place-items-center rounded-[4px] border border-border bg-bg/80 font-mono text-muted backdrop-blur-sm hover:border-control-border hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[639px]:left-2"
+                className="absolute left-3 top-1/2 z-1 grid size-11 -translate-y-1/2 place-items-center rounded-sm border border-border bg-bg/80 font-mono text-muted backdrop-blur-sm hover:border-control-border hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3 max-sm:left-2"
                 type="button"
                 onClick={() => goTo(selected - 1)}
                 aria-label="Previous image"
@@ -292,7 +292,7 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
                 </svg>
               </button>
               <button
-                className="absolute right-3 top-1/2 z-[1] grid size-11 -translate-y-1/2 place-items-center rounded-[4px] border border-border bg-bg/80 font-mono text-muted backdrop-blur-sm hover:border-control-border hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[639px]:right-2"
+                className="absolute right-3 top-1/2 z-1 grid size-11 -translate-y-1/2 place-items-center rounded-sm border border-border bg-bg/80 font-mono text-muted backdrop-blur-sm hover:border-control-border hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3 max-sm:right-2"
                 type="button"
                 onClick={() => goTo(selected + 1)}
                 aria-label="Next image"
@@ -315,13 +315,13 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
         </div>
         {images.length > 1 && (
           <div
-            className="col-start-2 row-start-2 flex flex-wrap items-center justify-center gap-0 min-[640px]:gap-2"
+            className="col-start-2 row-start-2 flex flex-wrap items-center justify-center gap-0 sm:gap-2"
             role="group"
             aria-label="Choose project image"
           >
             {images.map((image, index) => (
               <button
-                className={`grid h-11 w-9 place-items-center rounded-full border-0 bg-transparent p-0 after:size-2.5 after:rounded-full after:border after:border-accent after:content-[''] ${index === selected ? "after:bg-accent" : "after:bg-transparent"} focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[640px]:size-11`}
+                className={`grid h-11 w-9 place-items-center rounded-full border-0 bg-transparent p-0 after:size-2.5 after:rounded-full after:border after:border-accent after:content-[''] ${index === selected ? "after:bg-accent" : "after:bg-transparent"} focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3 sm:size-11`}
                 type="button"
                 key={image.id}
                 onClick={() => goTo(index)}
@@ -333,7 +333,7 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
         )}
       </div>
       <dialog
-        className="fixed inset-0 h-[100dvh] max-h-[100dvh] w-[min(100vw,72rem)] max-w-[100vw] border-0 bg-[#141414] p-4 text-white open:grid open:grid-rows-[auto_minmax(0,1fr)] open:items-center max-[639px]:p-3 backdrop:bg-[rgb(0_0_0_/_88%)]"
+        className="fixed inset-0 h-dvh max-h-dvh w-[min(100vw,72rem)] border-0 bg-[#141414] p-4 text-white open:grid open:grid-rows-[auto_minmax(0,1fr)] open:items-center max-sm:p-3 backdrop:bg-[rgb(0,0,0,0.88)]"
         ref={dialogRef}
         aria-label={`${project.name} image viewer`}
         onCancel={() => setLightboxIndex(null)}
@@ -373,7 +373,7 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
             Image {activeIndex + 1} of {images.length}
           </span>
           <button
-            className="min-h-[44px] px-4 py-[0.55rem] border border-accent rounded-[4px] font-mono cursor-pointer text-accent bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] text-white [border-color:rgb(255_255_255_/_65%)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+            className="min-h-11 px-4 py-[0.55rem] border border-[rgb(255,255,255,0.65)] rounded-sm font-mono cursor-pointer bg-transparent hover:bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface))] text-white focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3"
             ref={closeRef}
             type="button"
             aria-label="Close image viewer"
@@ -384,7 +384,7 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
         </div>
         {images.length > 1 && (
           <button
-            className="fixed top-1/2 left-4 z-[1] h-12 w-12 -translate-y-1/2 cursor-pointer rounded-full border border-[rgb(255_255_255_/_65%)] bg-[rgb(0_0_0_/_55%)] text-[2rem] leading-none text-white max-[639px]:left-2 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+            className="fixed top-1/2 left-4 z-1 h-12 w-12 -translate-y-1/2 cursor-pointer rounded-full border border-[rgb(255,255,255,0.65)] bg-[rgb(0,0,0,0.55)] text-[2rem] leading-none text-white max-sm:left-2 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3"
             type="button"
             onClick={() => move(-1)}
             aria-label="Previous image"
@@ -393,13 +393,13 @@ function ProjectGallery({ project }: { project: PublicProjectDetail }) {
           </button>
         )}
         <img
-          className="m-auto block max-h-[calc(100dvh_-_6rem)] max-w-[min(100%,64rem)] object-contain"
+          className="m-auto block max-h-[calc(100dvh-6rem)] max-w-[min(100%,64rem)] object-contain"
           src={images[activeIndex].url}
           alt={images[activeIndex].alt_text}
         />
         {images.length > 1 && (
           <button
-            className="fixed top-1/2 right-4 z-[1] h-12 w-12 -translate-y-1/2 cursor-pointer rounded-full border border-[rgb(255_255_255_/_65%)] bg-[rgb(0_0_0_/_55%)] text-[2rem] leading-none text-white max-[639px]:right-2 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+            className="fixed top-1/2 right-4 z-1 h-12 w-12 -translate-y-1/2 cursor-pointer rounded-full border border-[rgb(255,255,255,0.65)] bg-[rgb(0,0,0,0.55)] text-[2rem] leading-none text-white max-sm:right-2 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-3"
             type="button"
             onClick={() => move(1)}
             aria-label="Next image"

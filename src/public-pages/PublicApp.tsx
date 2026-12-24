@@ -11,6 +11,7 @@ import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { NotFoundPage, LoadingPage } from "../shared/components/PublicPageStates.tsx";
 import { MobileNavigation } from "../shared/components/MobileNavigation.tsx";
 import { HomePage } from "./home/HomePage.tsx";
+import type { PortfolioIntroStage } from "./PortfolioIntro.tsx";
 
 const ProjectDetailPage = lazy(
   () => import("./projects/ProjectDetailPage.tsx"),
@@ -173,7 +174,7 @@ function SiteHeader() {
         }}
       />
       <nav
-        className="site-navigation fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-20 mx-auto hidden min-[1024px]:flex w-[min(100%_-_2rem,72rem)] max-w-[calc(100vw_-_1rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--color-accent)_45%,var(--color-border))] bg-surface px-[0.55rem] py-[0.45rem] shadow-[0_0.25rem_0.9rem_var(--color-shadow)] max-[1023px]:mx-0 max-[1023px]:w-auto min-[1024px]:top-0 min-[1024px]:right-auto min-[1024px]:bottom-auto min-[1024px]:left-1/2 min-[1024px]:h-[4.25rem] min-[1024px]:justify-center min-[1024px]:border-0 min-[1024px]:rounded-none min-[1024px]:bg-[color-mix(in_srgb,var(--color-bg)_92%,transparent)] min-[1024px]:p-0 min-[1024px]:shadow-none min-[1024px]:backdrop-blur-[6px]"
+        className="site-navigation fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-20 mx-auto hidden min-[1024px]:flex w-[min(100%_-_2rem,72rem)] max-w-[calc(100vw_-_1rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--color-accent)_45%,var(--color-border))] bg-surface px-[0.55rem] py-[0.45rem] shadow-[0_0.25rem_0.9rem_var(--color-shadow)] max-[1023px]:mx-0 max-[1023px]:w-auto min-[1024px]:top-0 min-[1024px]:right-auto min-[1024px]:bottom-auto min-[1024px]:left-1/2 min-[1024px]:h-[4.5rem] min-[1024px]:justify-center min-[1024px]:border-0 min-[1024px]:rounded-none min-[1024px]:bg-[color-mix(in_srgb,var(--color-bg)_92%,transparent)] min-[1024px]:p-0 min-[1024px]:shadow-none min-[1024px]:backdrop-blur-[6px]"
         id="primary-navigation"
         aria-label="Main navigation"
       >
@@ -220,7 +221,13 @@ function SiteHeader() {
   );
 }
 
-function App() {
+function App({
+  introStage,
+  onHomeContentReady,
+}: {
+  introStage: PortfolioIntroStage;
+  onHomeContentReady: () => void;
+}) {
   const location = useLocation();
   const previousPathnameRef = useRef(location.pathname);
   const instantScrollLocationKeyRef = useRef<string | null>(null);
@@ -276,48 +283,59 @@ function App() {
   }, [location.key, location.pathname, location.hash]);
 
   return (
-    <div className="public-portfolio min-w-0">
-      <a
-        className="fixed top-2 left-2 z-20 -translate-y-[160%] border border-border bg-surface px-4 py-[0.65rem] focus:translate-y-0 text-accent underline-offset-[0.2em] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-        href="#main-content"
+    <div
+      className={`public-portfolio min-w-0${introStage === "active" ? " public-portfolio--intro" : ""}`}
+    >
+      <div
+        className={`public-site-content${introStage === "active" ? " public-site-content--intro" : ""}`}
+        aria-hidden={introStage === "active"}
+        inert={introStage === "active"}
       >
-        Skip to content
-      </a>
-      <SiteHeader />
-      <main
-        className="main-content mx-auto w-[min(100%_-_2rem,72rem)] min-h-[calc(100vh_-_9rem)] pt-[4.25rem] min-[1024px]:pt-[5.75rem] max-[639px]:min-h-[calc(100vh_-_8rem)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
-        id="main-content"
-        tabIndex={-1}
-      >
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route
-            path="/projects"
-            element={<Navigate to="/#projects" replace />}
-          />
-          <Route
-            path="/projects/:slug"
-            element={
-              <Suspense fallback={<LoadingPage title="Loading project" />}>
-                <ProjectDetailPage />
-              </Suspense>
-            }
-          />
-          <Route path="/about" element={<Navigate to="/#about" replace />} />
-          <Route
-            path="/contact"
-            element={<Navigate to="/#contact" replace />}
-          />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-      <footer className="pb-[max(1.5rem,env(safe-area-inset-bottom))] text-sm text-muted min-[1024px]:pb-6">
-        <div className="mx-auto flex min-h-[4.5rem] w-[min(100%_-_2rem,72rem)] items-center justify-center border-t border-border text-center max-[639px]:flex-col max-[639px]:py-4">
-          <span>
-            © {new Date().getFullYear()} {SITE_OWNER_NAME}. All rights reserved.
-          </span>
-        </div>
-      </footer>
+        <a
+          className="fixed top-2 left-2 z-20 -translate-y-[160%] border border-border bg-surface px-4 py-[0.65rem] focus:translate-y-0 text-accent underline-offset-[0.2em] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+          href="#main-content"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main
+          className="main-content mx-auto w-[min(100%_-_2rem,72rem)] min-h-[calc(100vh_-_9rem)] pt-[4.25rem] min-[1024px]:pt-[5.75rem] max-[639px]:min-h-[calc(100vh_-_8rem)] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"
+          id="main-content"
+          tabIndex={-1}
+        >
+          <Routes>
+            <Route
+              path="/"
+              element={<HomePage onContentReady={onHomeContentReady} />}
+            />
+            <Route
+              path="/projects"
+              element={<Navigate to="/#projects" replace />}
+            />
+            <Route
+              path="/projects/:slug"
+              element={
+                <Suspense fallback={<LoadingPage title="Loading project" />}>
+                  <ProjectDetailPage />
+                </Suspense>
+              }
+            />
+            <Route path="/about" element={<Navigate to="/#about" replace />} />
+            <Route
+              path="/contact"
+              element={<Navigate to="/#contact" replace />}
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <footer className="pb-[max(1.5rem,env(safe-area-inset-bottom))] text-sm text-muted min-[1024px]:pb-6">
+          <div className="mx-auto flex min-h-[4.5rem] w-[min(100%_-_2rem,72rem)] items-center justify-center border-t border-border text-center max-[639px]:flex-col max-[639px]:py-4">
+            <span>
+              © {new Date().getFullYear()} {SITE_OWNER_NAME}. All rights reserved.
+            </span>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }

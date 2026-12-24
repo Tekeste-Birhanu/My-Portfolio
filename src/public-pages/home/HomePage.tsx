@@ -39,7 +39,7 @@ const loadPublicContact = () =>
 
 const HERO_ROLE = "Full-Stack Web Developer";
 const HERO_INTRO =
-  "I learn by building projects, exploring AI-powered ideas, and turning concepts into practical digital experiences.";
+  "Building reliable web applications with React, Node.js and PostgreSQL.";
 const HERO_TECH_STACK = [
   "React",
   "Node.js",
@@ -167,7 +167,11 @@ function useDeferredPublicContent<T>(
   };
 }
 
-export function HomePage() {
+export function HomePage({
+  onContentReady,
+}: {
+  onContentReady?: () => void;
+}) {
   const location = useLocation();
   const [scrollRestartKey, setScrollRestartKey] = useState(0);
   const [visibleRole, setVisibleRole] = useState(() =>
@@ -190,6 +194,10 @@ export function HomePage() {
     loadPublicContact,
     getCachedPublicContact,
   );
+
+  useEffect(() => {
+    if (!aboutData.loading) onContentReady?.();
+  }, [aboutData.loading, onContentReady]);
 
   useEffect(() => {
     const hero = document.getElementById("home");
@@ -235,7 +243,7 @@ export function HomePage() {
     }
 
     setVisibleRole("");
-    const characterDelay = 200;
+    const characterDelay = 35;
     const startedAt = performance.now();
     let timer = 0;
     const updateTyping = () => {
@@ -277,11 +285,10 @@ export function HomePage() {
         id="home"
         aria-labelledby="home-title"
       >
-        <div className="-translate-y-[22px] grid w-full min-w-0 max-w-[80rem] grid-cols-1 items-center justify-center gap-6 min-[640px]:gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(12rem,18rem)] min-[900px]:gap-8 min-[1200px]:grid-cols-[minmax(0,52rem)_18rem] min-[1024px]:-translate-y-1">
+        <div className="grid w-full min-w-0 max-w-[68rem] grid-cols-1 items-center justify-center gap-6 min-[640px]:gap-10 min-[900px]:grid-cols-[minmax(0,44rem)_minmax(12rem,21rem)] min-[900px]:gap-8 min-[1024px]:gap-8">
           <div className="flex w-full min-w-0 flex-col items-start text-left min-[640px]:items-center min-[640px]:text-center min-[900px]:items-start min-[900px]:text-left">
             <h1
-              className="hero-intro m-0 max-w-full text-balance font-mono text-[clamp(2rem,5.2vw,3.8rem)] font-bold leading-[1.08] tracking-[-0.06em] text-text [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
-              style={{ "--intro-delay": "0ms" } as CSSProperties}
+              className="m-0 max-w-full text-balance font-mono text-[clamp(2.05rem,5.3vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.04em] text-text"
               id="home-title"
             >
               {SITE_OWNER_NAME}
@@ -299,7 +306,7 @@ export function HomePage() {
               </span>
             </p>
             <p
-              className="hero-intro mt-7 mb-0 max-w-[52ch] text-pretty text-base leading-[1.85] text-muted min-[640px]:text-lg [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
+              className="hero-intro mt-7 mb-0 max-w-[52ch] text-pretty text-[1.04rem] leading-[1.75] text-muted min-[640px]:text-[1.15rem] [html.js-ready:not(.hero-intro-played)_&]:motion-safe:animate-home-hero-intro"
               style={{ "--intro-delay": "200ms" } as CSSProperties}
             >
               {HERO_INTRO}
@@ -372,7 +379,7 @@ export function HomePage() {
               <span className="text-2xl leading-none motion-safe:animate-hero-scroll-bounce" aria-hidden="true">↓</span>
             </Link>
           </div>
-          <div className="order-first mx-auto w-full max-w-[9rem] min-[640px]:max-w-[11rem] min-[900px]:order-last min-[900px]:max-w-[18rem] min-[900px]:-translate-y-6">
+          <div className="order-first mx-auto w-full max-w-[9.25rem] min-[640px]:max-w-[11rem] min-[900px]:order-last min-[900px]:max-w-[18rem]">
             <ProfilePortrait
               photoUrl={aboutData.data?.profile.photoUrl ?? ""}
             />

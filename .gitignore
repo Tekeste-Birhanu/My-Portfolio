@@ -7,3 +7,7 @@ dist/
 .supabase-cli/
 supabase/.temp/
 *.log
+.agents/
+.codex/
+.impeccable/
+skills-lock.json

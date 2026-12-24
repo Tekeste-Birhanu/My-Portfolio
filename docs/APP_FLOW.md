@@ -34,3 +34,5 @@ Unknown public paths and unknown `/admin/...` paths show separate, styled 404 pa
 ## Shared states
 
 Data-backed pages show loading skeletons, empty states, and retryable errors. Success and failure feedback uses in-app toasts. Protected routes wait for auth verification and send signed-out users to sign-in.
+
+On a first visit to `/` or `/#home`, a branded loading screen displays the owner name and quote while the public app bundle and eager home profile content load. It remains until that content is loaded or its error state is shown. Projects and contact content keep their own deferred loading states. As the intro exits, the hero fades in behind it while the quote and accent line fade and the owner name moves once into the hero heading. The loading screen does not wait for profile image loading; the image appears when its own request completes. Reduced-motion preferences shorten the wait and remove the name movement.
